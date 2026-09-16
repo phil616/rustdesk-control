@@ -17,7 +17,7 @@
 4. 保留根 LICENSE、NOTICE、upstream notices 和对应源码；阅读 [LICENSING.md](LICENSING.md)。
 
 `RUSTDESK_MANAGED_SOURCE_URL` 显示在客户端 About。默认源码仓库的 README 链接到
-许可证/源码获取说明；Release 正文另行链接本次提交的文档，EXE 内源码固定于本次构建。
+许可证/源码获取说明；Release 正文另行链接本次提交的文档，MSI 内源码固定于本次构建。
 
 ## 发布
 
@@ -28,23 +28,23 @@ git tag -a v1.0.0 -m 'Release v1.0.0'
 git push github v1.0.0
 ```
 
-不要覆盖/移动已发布 tag。无须手动创建 Release。只在两个构建都成功后，发布 job
+不要覆盖/移动已发布 tag。无须手动创建 Release。只在两个构建及 Windows MSI 安装冒烟检查都成功后，发布 job
 创建 draft、上传两个文件、核对附件名称后转为正式发布；带 `-` 的版本标记 prerelease。
 
 | Job | 构建 | Release 文件 |
 | --- | --- | --- |
 | `control-linux-amd64` | Ubuntu runner，Go + 内嵌前端，CGO=0 | `rustdesk-control-linux-amd64` |
-| `client-windows-amd64` | Windows 2022 runner，x64 MSVC + Flutter | `rustdesk-managed-windows-amd64.exe` |
+| `client-windows-amd64` | Windows 2022 runner，x64 MSVC + Flutter | `rustdesk-managed-windows-amd64.msi` |
 
-不构建 Windows 控制面、Linux 客户端、ARM、macOS、MSI 或额外 bundle ZIP。
-原生 DLL、Flutter bundle 和嵌入源码包是 EXE 的必要中间文件，不单独上传。
+不构建 Windows 控制面、Linux 客户端、ARM、macOS、便携 EXE 或额外 bundle ZIP。
+原生 DLL、Flutter bundle 和嵌入源码包是 MSI 的必要中间文件，不单独上传。
 SHA-256 写在 Release 正文，不增加第三个附件。GitHub 自动生成的 Source code
 (zip/tar.gz) 链接属于平台自带源码快照，不是工作流上传的附件，也无法通过此流程禁用。
 
 ## 源码与许可证
 
 控制面内嵌 `/source.tar.gz` 和 `/LICENSE`；Web 登录页和后台提供源码入口。
-Windows EXE 的正常解包目录包含 `corresponding-source.tar.gz`，保存实际应用 patch
+Windows MSI 的安装目录包含 `corresponding-source.tar.gz`，保存实际应用 patch
 后的 RustDesk、hbb_common、管理模块及控制仓库构建脚本；还保留许可证和声明。
 详见 [LICENSING.md](LICENSING.md)，不要只把自动生成的 GitHub 源码快照称为完整客户端源码。
 
@@ -56,5 +56,5 @@ Windows EXE 的正常解包目录包含 `corresponding-source.tar.gz`，保存�
 
 Windows 完整流水线尚未在本会话访问 GitHub runner 执行；本地可完成语法和结构检查，
 首次 tag 仍可能暴露 upstream 原生库/Flutter 工具链兼容问题。编译成功也不替代
-Windows 安装、重启和真实远控验收。EXE 默认未签名，保留 Windows/UAC 提示；
+Windows 安装、重启和真实远控验收。MSI 默认未签名，保留 Windows/UAC 提示；
 Authenticode 签名需发布者自己的证书，本流程不生成或伪造证书。

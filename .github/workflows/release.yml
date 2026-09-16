@@ -87,6 +87,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - uses: NuGet/setup-nuget@v2
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: x64
@@ -111,16 +112,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'vcpkg checkout failed' }
           & "$env:RDC_VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
           if ($LASTEXITCODE -ne 0) { throw 'vcpkg bootstrap failed' }
-      - name: Build Windows x64 managed EXE
+      - name: Build Windows x64 managed MSI
         shell: pwsh
         run: |
           ./scripts/build-client.ps1 -VcpkgRoot $env:RDC_VCPKG_ROOT
           New-Item -ItemType Directory -Force dist/release | Out-Null
-          Copy-Item dist/windows-x64/rustdesk-managed-1.4.9-x86_64-install.exe dist/release/rustdesk-managed-windows-amd64.exe
+          Copy-Item dist/windows-x64/rustdesk-managed-1.4.9-x86_64.msi dist/release/rustdesk-managed-windows-amd64.msi
+      - name: Verify MSI installation and portable blocking
+        shell: pwsh
+        run: ./scripts/test-windows-msi.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: client-windows-amd64
-          path: dist/release/rustdesk-managed-windows-amd64.exe
+          path: dist/release/rustdesk-managed-windows-amd64.msi
           if-no-files-found: error
           retention-days: 7
 

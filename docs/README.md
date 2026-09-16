@@ -7,7 +7,7 @@
 | --- | --- |
 | [架构与边界](ARCHITECTURE.md) | 控制面、OSS 服务、受管客户端职责及安全边界 |
 | [控制面部署与运维](OPERATIONS.md) | Linux amd64 二进制、HTTPS、环境变量、备份及恢复 |
-| [Windows 客户端构建](WINDOWS-BUILD.md) | Windows x64 工具链、编译变量及 EXE 打包 |
+| [Windows 客户端构建](WINDOWS-BUILD.md) | Windows x64 工具链、编译变量及 MSI 打包 |
 | [管理协议](PROTOCOL.md) | 签名、注册、心跳、版本同步和管理员 API |
 | [发布流程](RELEASING.md) | tag 触发、仓库变量、两个产物、失败重试 |
 | [许可证与源码](LICENSING.md) | AGPL、第三方声明、源码取得与分发责任 |

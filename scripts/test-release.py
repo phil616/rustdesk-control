@@ -60,6 +60,19 @@ class ReleaseTests(unittest.TestCase):
             publish.main()
         gh.assert_not_called()
 
+    def test_rejects_portable_exe_before_network(self):
+        Path('dist/release/rustdesk-managed-windows-amd64.exe').write_bytes(b'MZ')
+        with patch.object(publish, 'gh') as gh, self.assertRaises(SystemExit):
+            publish.main()
+        gh.assert_not_called()
+
+    def test_rejects_old_exe_in_existing_draft(self):
+        existing = [[{'tag_name': 'v1.0.0', 'draft': True,
+                      'assets': [{'name': 'rustdesk-managed-windows-amd64.exe'}]}]]
+        with patch.object(publish, 'gh', return_value=json.dumps(existing)) as gh, self.assertRaises(SystemExit):
+            publish.main()
+        self.assertEqual(gh.call_count, 1)
+
     def test_never_overwrites_published_release(self):
         with patch.object(publish, 'gh', return_value='[[{"tag_name":"v1.0.0","draft":false}]]') as gh, self.assertRaises(SystemExit):
             publish.main()

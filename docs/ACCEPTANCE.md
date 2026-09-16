@@ -9,8 +9,14 @@ never record a password or private key in the report.
 1. Build a signed/packaged modified 1.4.9 with the deployment's HTTPS control
    origin and the published corresponding source URL. Deploy official OSS
    hbbs/hbbr separately and save valid server parameters in Settings.
-2. Install using the normal visible RustDesk installer; keep OS security prompts.
-   Confirm the original RustDesk service exists and no extra service was created.
+2. Install using the MSI (test both interactive and `/qn`); keep OS security prompts.
+   Confirm the original RustDesk service exists, uses Automatic startup and runs
+   as LocalSystem; verify the tray starts at sign-in. No extra service is created.
+   Before installation, verify an extracted bundle refuses normal launch,
+   `--noinstall`, `--quick_support`, `--connect` and `--service`. Repeat from a
+   copied bundle after installation. Version/build-date queries must still work.
+   Check repair, upgrade from the previous managed build, uninstall and reinstall;
+   preserve device identity across upgrades and confirm service/shortcut cleanup.
 3. Without entering Control URL or RustDesk Server parameters, verify a pending
    device appears, with its hostname, OS, versions and RustDesk ID.
 4. Open About and verify the modified/managed notice, Connected status, and

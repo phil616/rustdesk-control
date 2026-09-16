@@ -28,5 +28,5 @@ Reject/Delete/Reset 停止后续凭据下发，不等于撤销设备已有离线
 不实现隐藏安装、关闭安全提示、采集个人文件或绕过 OS 安全机制。
 About 显示受管/修改版状态及 Source Code。原始协议与远程桌面逻辑保持原有路径。
 
-发行范围只有 Linux amd64 控制面和 Windows x64 EXE。源码中保留的其他平台历史
+发行范围只有 Linux amd64 控制面和 Windows x64 MSI。源码中保留的其他平台历史
 钩子不代表受支持的构建目标；Windows 实机验收状态见 [VALIDATION.md](VALIDATION.md)。

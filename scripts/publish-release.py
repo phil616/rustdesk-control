@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish only the two supported executables; never overwrite a published release."""
+"""Publish only the Go binary and Windows MSI; never overwrite a published release."""
 import hashlib
 import json
 import os
@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-ASSETS = ('rustdesk-control-linux-amd64', 'rustdesk-managed-windows-amd64.exe')
+ASSETS = ('rustdesk-control-linux-amd64', 'rustdesk-managed-windows-amd64.msi')
 
 
 def gh(*args):
@@ -31,15 +31,16 @@ def main():
     hashes = '\n'.join(f'{hashlib.sha256((directory / name).read_bytes()).hexdigest()}  {name}' for name in ASSETS)
     notes = f'''Two supported targets only:
 - `rustdesk-control-linux-amd64`: Go control plane with embedded Web UI.
-- `rustdesk-managed-windows-amd64.exe`: Windows x64 modified RustDesk client (upstream 1.4.9).
+- `rustdesk-managed-windows-amd64.msi`: Windows x64 modified RustDesk MSI installer (upstream 1.4.9).
 
-The Windows EXE is unsigned; use the normal installer and retain UAC prompts.
+The Windows MSI is unsigned; installation is required and retains UAC prompts.
+The service starts automatically at boot; the tray starts at sign-in.
 Build success does not certify real-device remote login or reboot acceptance.
 
 License: AGPL-3.0-only for project changes; upstream/dependency notices retained.
 [Deployment and build documentation](https://github.com/{repository}/tree/{commit}/docs)
 [Corresponding source and license instructions](https://github.com/{repository}/blob/{commit}/docs/LICENSING.md)
-The control plane serves `/source.tar.gz` and `/LICENSE`. The Windows EXE payload
+The control plane serves `/source.tar.gz` and `/LICENSE`. The Windows MSI payload
 contains `corresponding-source.tar.gz`, `SOURCE-CODE.md`, and license notices.
 GitHub's automatic repository source snapshots contain the control project and
 patches; they do not by themselves contain the expanded RustDesk checkout.

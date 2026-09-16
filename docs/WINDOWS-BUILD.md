@@ -2,8 +2,8 @@
 
 This builds the **RustDesk desktop client**, not the Go control-plane executable.
 Run on Windows 10/11 x64 or Windows Server 2022 with an x64 MSVC toolchain.
-The script builds the Rust DLL, Flutter UI, runtime bundle and upstream self-extracting
-EXE. It does not require Linux or MinGW. It has not yet been executed on a Windows
+The script builds the Rust DLL, Flutter UI, runtime bundle and upstream WiX MSI
+installer. It does not require Linux or MinGW. It has not yet been executed on a Windows
 build host in this session; successful packaging and actual installation are still
 required before distributing the result.
 
@@ -14,7 +14,8 @@ Install:
 
 - Visual Studio 2022 / Build Tools: Desktop development with C++, MSVC v143 x64/x86,
   Windows 10/11 SDK (including rc.exe), and C++ CMake tools for Windows.
-- Git for Windows, Python 3 with pip, Rustup.
+- Git for Windows, Python 3 with pip, Rustup, NuGet CLI on PATH.
+- MSBuild (from Visual Studio); WiX 4.0.5 is restored through NuGet automatically.
 - Flutter **3.24.5** Windows SDK; add its `bin` directory to PATH.
 - LLVM **15.0.6** (clang and libclang.dll), CMake and NASM on PATH.
 
@@ -33,7 +34,9 @@ git -C C:\src\vcpkg checkout 120deac3062162151622ca4860575a33844ba10b
 The script uses Rust 1.94.0 MSVC (the management dependency lockfile requires a
 newer compiler than upstream's old 1.75 CI setting), cargo-expand 1.0.95 and
 flutter_rust_bridge_codegen 1.80.1. It installs the Rust toolchain and generators.
-Flutter 3.24.5 and vcpkg versions follow the pinned upstream Windows x64 workflow.
+Flutter 3.24.5, vcpkg and the MSI packaging sequence follow the
+[pinned upstream Windows workflow](https://github.com/rustdesk/rustdesk/blob/6c578292e8ebbbec708b76986ba8c4bc7c509747/.github/workflows/flutter-build.yml)
+and its `res/msi` WiX 4 project.
 
 ## 2. Set deployment URLs and build
 
@@ -58,7 +61,8 @@ No admin password or encryption master key is supplied to this build.
 
 The script checks tools, verifies the baseline, applies the managed feature,
 installs native dependencies, generates the bridge, builds Rust and Flutter,
-checks required bundle files, then invokes the upstream packer. Every native
+checks required bundle files, then runs the upstream `res/msi/preprocess.py --arp`, NuGet restore and
+MSBuild (`Release|x64`). Every native
 command failure stops the script. Logs identify the failing step. Network access
 is needed for Git, Cargo, Pub, vcpkg and pip downloads.
 
@@ -67,15 +71,29 @@ is needed for Git, Cargo, Pub, vcpkg and pip downloads.
 Successful output:
 
 ```text
-dist/windows-x64/rustdesk-managed-1.4.9-x86_64-install.exe
+dist/windows-x64/rustdesk-managed-1.4.9-x86_64.msi
 ```
 
-The EXE contains the Flutter bundle, license notices and expanded modified source
-archive. See [LICENSING.md](LICENSING.md) for extraction and distribution duties. Launch it and use RustDesk's normal **Install**
-action, accepting the normal UAC prompt. The management agent requires the
-installed RustDesk service running as LocalSystem; merely running the portable
-UI does not enroll. Do not copy only the `rustdesk.exe` from the uncompressed
-bundle: it needs its DLLs and `data` directory.
+The MSI contains the Flutter bundle, license notices and expanded modified source
+archive. See [LICENSING.md](LICENSING.md). Double-click the MSI and complete Windows
+Installer, accepting the normal UAC prompt, or deploy with:
+
+```powershell
+msiexec /i "dist\windows-x64\rustdesk-managed-1.4.9-x86_64.msi" /qn /norestart
+```
+
+The upstream MSI installs the RustDesk LocalSystem service with automatic startup,
+starts it immediately, and defaults `STARTUPSHORTCUTS=1` to start the tray at sign-in.
+These are installation defaults; existing stop-service preferences and explicit
+administrator overrides retain upstream behavior. The service runs before sign-in.
+Managed enrollment runs through the installed service.
+
+The Windows `managed-control` build rejects uninstalled or copied bundles before
+starting the UI, connections or portable services, including `--noinstall` and
+quick-support mode. Only exact `--version` and `--build-date` queries are allowed
+without installation, for MSI preprocessing. Registration and execution from the
+registered installation location are required. This is a distribution/runtime
+policy, not protection against an administrator modifying the machine or source.
 
 Before installing, deploy the control plane and save ID Server / Relay / Public
 Key in Settings. After installation, approve the pending device in the console,
@@ -84,7 +102,7 @@ See [ACCEPTANCE.md](ACCEPTANCE.md) for the Windows checks.
 
 This output is unsigned. A trusted Authenticode signature is a separate release
 step using your own signing certificate. The script does not suppress OS warnings.
-It produces one EXE; no bundle ZIP or MSI is generated. Optional upstream printer/USB virtual
+It produces one MSI; no portable EXE or bundle ZIP is packaged or uploaded. Optional upstream printer/USB virtual
 display driver packages and the custom upstream Flutter engine are not bundled by
 this script; those auxiliary features require the additional upstream release
 steps. Core desktop capture/input and managed access are the intended scope.
@@ -95,7 +113,8 @@ steps. Core desktop capture/input and managed access are the intended scope.
 - `libclang.dll` missing: set LIBCLANG_PATH to the LLVM bin directory.
 - `bridge_generated.rs` missing: bridge generation failed; fix that step first.
 - vcpkg error: inspect `C:\src\vcpkg\buildtrees` logs; do not substitute MinGW triplets.
-- Rust DLL built but no EXE: Flutter or packer failed; the DLL alone is not a client.
+- Rust DLL built but no MSI: inspect Flutter, NuGet and MSBuild logs.
+- `nuget` or `msbuild` missing: install NuGet CLI and use VS Developer PowerShell.
 - No pending device: check normal installation/service status, the compiled HTTPS
   origin, valid control TLS certificate and saved server policy.
 
@@ -108,5 +127,15 @@ explicitly and sets `VCPKG_ROOT` for Cargo/native dependency discovery afterward
 
 `dylib_virtual_display` is a separate Cargo workspace member. The script builds
 it explicitly before the main Rust library and Flutter app, verifies the DLL,
-and includes it in the EXE bundle. Building only the root RustDesk `--lib`
+and includes it in the MSI payload. Building only the root RustDesk `--lib`
 does not produce this required DLL.
+
+## Installation smoke checks
+
+CI runs `scripts/test-windows-msi.ps1` before uploading the MSI. On a disposable,
+administrator Windows machine without an existing RustDesk installation, it checks
+portable invocation rejection, silent MSI installation, the running automatic
+service, the startup shortcut, installed source/license files, copied-bundle
+rejection after installation, and uninstall. Logs stay under `dist/windows-x64`.
+It installs and removes RustDesk; do not run it on a production device.
+Reboot and real remote-control checks still require [ACCEPTANCE.md](ACCEPTANCE.md).

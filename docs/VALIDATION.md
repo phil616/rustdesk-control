@@ -65,7 +65,7 @@ with the updated embedded UI; Windows control-plane builds are no longer a relea
 
 ## 文档与 tag 发布改造 — 2026-09-13
 
-本次发行范围固定为 Linux amd64 Go 控制面和 Windows x64 客户端 EXE。
+当前发行范围固定为 Linux amd64 Go 控制面和 Windows x64 客户端 MSI（以下为历史验证记录）。
 文档已集中到 docs/，移除旧任务草案及 Linux 客户端构建脚本。
 Actions 与本地 Windows 构建默认使用 `https://rustdesk-control.altasci.com` 和
 `https://github.com/phil616/rustdesk-control`，无需额外仓库变量。
@@ -101,3 +101,20 @@ Windows 安装、重启、真实连接及完整第三方分发合规核查仍须
   DLL target check and all eight offline release tests passed locally.
   A fresh tag containing these changes is still needed to validate the entire
   GitHub packaging/release flow. Re-running an old run uses the old commit.
+
+## MSI-only distribution change
+
+The Windows packaging script now uses the pinned upstream WiX project; release
+uploads allow only the Linux Go binary and Windows MSI. The managed Windows entry
+point requires installation and the registered executable path. Upstream MSI
+defaults provide automatic service startup and a sign-in tray shortcut.
+CI now includes a disposable Windows MSI installation/uninstall smoke check.
+This change has not yet been built or installed on Windows in the local Linux
+session; CI success and real-machine reboot/remote-control acceptance are pending.
+
+Local checks for this change passed: 10 offline release tests; actionlint 1.7.7;
+PowerShell 7.4.7 parsing of both build and installation smoke scripts;
+clean-baseline patch application; upstream MSI preprocessing using fixture build
+metadata, with XML parsing and source/license payload references checked; and
+36 compiled entry-guard cases using stubbed Windows platform calls (not a native
+Windows execution). `git diff --check` also passed.

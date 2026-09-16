@@ -26,7 +26,7 @@ foreach ($name in @('RUSTDESK_CONTROL_URL','RUSTDESK_MANAGED_SOURCE_URL')) {
     if (![Uri]::TryCreate($value, [UriKind]::Absolute, [ref]$uri) -or $uri.Scheme -ne 'https' -or $uri.UserInfo -or $uri.Fragment) { throw "$name must be an HTTPS URL without credentials or fragment" }
     if ($name -eq 'RUSTDESK_CONTROL_URL' -and ($uri.AbsolutePath -ne '/' -or $uri.Query)) { throw 'Control URL must be an HTTPS origin without a path or query' }
 }
-foreach ($tool in @('git','rustup','cargo','python','flutter','clang','cmake','cl.exe','rc.exe')) {
+foreach ($tool in @('git','rustup','cargo','python','flutter','clang','cmake','cl.exe','rc.exe','nuget','msbuild')) {
     if (!(Get-Command $tool -ErrorAction SilentlyContinue)) { throw "Missing $tool. See docs/WINDOWS-BUILD.md" }
 }
 if (!$VcpkgRoot -or !(Test-Path (Join-Path $VcpkgRoot 'vcpkg.exe'))) { throw 'Pass -VcpkgRoot pointing to the pinned, bootstrapped vcpkg checkout' }
@@ -35,7 +35,7 @@ if ($LASTEXITCODE -ne 0 -or $vcpkgCommit -ne '120deac3062162151622ca4860575a3384
 $flutterVersion = (& flutter --version --machine | Out-String) | ConvertFrom-Json
 if ($flutterVersion.frameworkVersion -ne '3.24.5') { throw 'Use Flutter 3.24.5 for this Windows x64 build' }
 Run rustup @('toolchain','install',$RustToolchain,'--profile','minimal','--component','rustfmt')
-# Keep Rust and Flutter outputs at the paths used by upstream CMake and packer.
+# Keep Rust and Flutter outputs at the paths used by upstream CMake and MSI project.
 $env:RUSTUP_TOOLCHAIN = $RustToolchain
 Remove-Item Env:CARGO_BUILD_TARGET -ErrorAction SilentlyContinue
 Remove-Item Env:CARGO_TARGET_DIR -ErrorAction SilentlyContinue
@@ -81,19 +81,31 @@ try {
     foreach ($file in @('rustdesk.exe','librustdesk.dll','flutter_windows.dll','dylib_virtual_display.dll','data/flutter_assets')) {
         if (!(Test-Path (Join-Path $bundle $file))) { throw "Incomplete Windows bundle: missing $file" }
     }
-    # Source and license files are inside the EXE payload, not separate release assets.
+    # Source and license files are inside the MSI payload, not separate release assets.
     Run python @("$root/scripts/package-source.py", '--client', $client, '--output', (Join-Path $bundle 'corresponding-source.tar.gz'))
     Copy-Item "$root/docs/LICENSING.md" (Join-Path $bundle 'SOURCE-CODE.md') -Force
-    Push-Location libs/portable
+    # Follow upstream flutter-build.yml: preprocess.py --arp, NuGet, then WiX/MSBuild.
+    # Preprocessing inserts generated XML, so always start with pristine templates.
+    $msiStage = Join-Path $root 'dist/msi-build'
+    if (Test-Path $msiStage) { Remove-Item $msiStage -Recurse -Force }
+    New-Item -ItemType Directory -Force $msiStage | Out-Null
+    $templates = Join-Path $msiStage 'templates.zip'
+    Run git @('archive','--format=zip',"--output=$templates",'HEAD','res/msi','res/icon.ico')
+    Expand-Archive $templates -DestinationPath $msiStage
+    Push-Location (Join-Path $msiStage 'res/msi')
     try {
-        Run python @('-m','pip','install','-r','requirements.txt')
-        Run python @('./generate.py','-f',$bundle,'-o','.','-e',(Join-Path $bundle 'rustdesk.exe'))
+        # Upstream defaults: LocalSystem SERVICE_AUTO_START and STARTUPSHORTCUTS=1.
+        Run python @('preprocess.py','--arp','-d',$bundle)
+        Run nuget @('restore','msi.sln','-NonInteractive')
+        Run msbuild @('msi.sln','-restore','-p:Configuration=Release','-p:Platform=x64','/p:TargetVersion=Windows10')
+        $package = Join-Path $msiStage 'res/msi/Package/bin/x64/Release/en-us/Package.msi'
+        if (!(Test-Path $package)) { throw 'WiX build did not produce the x64 MSI' }
+        $output = Join-Path $root 'dist/windows-x64'
+        New-Item -ItemType Directory -Force $output | Out-Null
+        $installer = Join-Path $output 'rustdesk-managed-1.4.9-x86_64.msi'
+        Copy-Item $package $installer -Force
+        Get-FileHash $installer -Algorithm SHA256 | Format-List
+        Write-Host "Complete unsigned Windows MSI: $installer"
+        Write-Host 'Install the MSI with normal UAC prompts. The service starts automatically at boot; the tray starts at sign-in.'
     } finally { Pop-Location }
-    $output = Join-Path $root 'dist/windows-x64'
-    New-Item -ItemType Directory -Force $output | Out-Null
-    $installer = Join-Path $output 'rustdesk-managed-1.4.9-x86_64-install.exe'
-    Copy-Item 'target/release/rustdesk-portable-packer.exe' $installer -Force
-    Get-FileHash $installer -Algorithm SHA256 | Format-List
-    Write-Host "Complete unsigned Windows EXE: $installer"
-    Write-Host 'Run it and use the normal RustDesk Install action (UAC is retained). Managed enrollment requires the installed service.'
 } finally { Pop-Location }

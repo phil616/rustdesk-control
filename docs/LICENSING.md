@@ -28,22 +28,22 @@ AGPL 第 6 节规定目标代码分发时提供对应源码的方式，第 13 �
 
 ### Windows x64 客户端
 
-EXE 是上游自解压包。正常运行后，在运行该 EXE 的用户目录
-`%LOCALAPPDATA%\rustdesk` 中取得：
+MSI 安装后，在安装目录（默认 `%ProgramFiles%\RustDesk`）中取得：
 
 - `corresponding-source.tar.gz`：本仓库源码，加上实际应用 patch 后的完整 RustDesk
   工作树、初始化的子模块（含修改后的 hbb_common）、管理模块及生成的 bridge 源码。
 - `SOURCE-CODE.md`：本说明的构建时副本。
 - `LICENSE`、`RUSTDESK-LICENCE`、`NOTICE`、`THIRD-PARTY-NOTICES.txt`：项目、上游及依赖声明。
 
-无需安装服务或注册控制面即可取得解包后的源码。源码包中 `BUILD-SOURCE.json`
+也可使用 `msiexec /a "客户端.msi" /qn TARGETDIR="C:\RustDeskSource"`
+执行管理解包，无需运行客户端或注册控制面即可取得源码；解包后的程序仍不能免安装运行。源码包中 `BUILD-SOURCE.json`
 记录控制面提交、客户端基线和公开的编译配置；它不包含管理员密码或 master key。
-解包目录可能被之后启动的其他版本覆盖，取得源码后请按版本保存。
+升级可能替换安装目录内的源码，取得源码后请按版本保存。
 
 客户端 About 中显示修改版标识和 `RUSTDESK_MANAGED_SOURCE_URL`。
 GitHub workflow 和本地脚本默认使用 `https://github.com/phil616/rustdesk-control`，
 其 README 提供本说明入口；Release 正文另行链接到本次提交的文档。使用者可以从对应
-Release 下载同一 EXE 取得内置源码。其他部署覆盖此值时应使用真实可访问的源码/获取说明
+Release 下载同一 MSI 取得内置源码。其他部署覆盖此值时应使用真实可访问的源码/获取说明
 URL，不能填写 example.com 或私有页面。请长期保留对应版本的 Release 和源码访问方式。
 
 源码收集读取实际工作树，不使用会丢失未提交 patch 的 upstream `git archive`。
@@ -62,7 +62,7 @@ Windows 同时保留 Flutter bundle 中原有的资产和许可文件。
 另行下载的外部依赖源码**没有全部复制入包**，其版本、地址和构建步骤保留在源码中。
 分发者仍须核对实际链接/打包组件的义务，尤其是 FFmpeg 等 LGPL/GPL 组件：
 仅有锁文件、上游下载链接或一份 NOTICE 并不自动满足提供源码、修改说明或重新链接的要求。
-若实际依赖要求额外对应源码或重新链接材料，应将其纳入 EXE 内部源码载荷（或提供
+若实际依赖要求额外对应源码或重新链接材料，应将其纳入 MSI 内部源码载荷（或提供
 许可证允许的持续源码服务）后再分发；不要为了维持两个附件而省略必要材料。
 
 正式对外分发前，还需完成 [Windows 验收](ACCEPTANCE.md)，核对实际产物中的源码可读、
