@@ -28,8 +28,11 @@ TAG = 'v' + publish.VERSION
 
 
 def uploaded_assets():
-    return json.dumps({'assets': [{'name': name, 'size': len(b'test-binary'),
-        'digest': 'sha256:' + hashlib.sha256(b'test-binary').hexdigest()} for name in publish.ASSETS]})
+    return [[{'tag_name': TAG, 'draft': True, 'assets': [
+        {'name': name, 'size': len(b'test-binary'),
+         'digest': 'sha256:' + hashlib.sha256(b'test-binary').hexdigest()}
+        for name in publish.ASSETS
+    ]}]]
 
 
 class ReleaseTests(unittest.TestCase):
@@ -49,12 +52,13 @@ class ReleaseTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_publishes_only_after_both_assets_verified(self):
-        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', uploaded_assets(), '']) as gh:
+        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps(uploaded_assets()), '']) as gh:
             publish.main()
         calls = [c.args for c in gh.call_args_list]
         self.assertIn('--draft', calls[1])
         self.assertEqual(calls[-1], ('release', 'edit', TAG, '--draft=false'))
         self.assertEqual(calls[2][3:-1], tuple('dist/release/' + n for n in publish.ASSETS))
+        self.assertEqual(calls[3], calls[0])
 
     def test_refuses_extra_or_missing_files_before_network(self):
         Path('dist/release/extra.zip').touch()
@@ -86,7 +90,9 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(gh.call_count, 1)
 
     def test_asset_mismatch_keeps_draft(self):
-        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', '{"assets":[]}']) as gh, self.assertRaises(SystemExit):
+        response = uploaded_assets()
+        response[0][0]['assets'] = []
+        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps(response)]) as gh, self.assertRaises(SystemExit):
             publish.main()
         self.assertFalse(any('--draft=false' in c.args for c in gh.call_args_list))
 
@@ -97,7 +103,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_existing_draft_can_resume(self):
         existing = [[{'tag_name': TAG, 'draft': True, 'assets': [{'name': publish.ASSETS[0]}]}]]
-        with patch.object(publish, 'gh', side_effect=[json.dumps(existing), '', '', uploaded_assets(), '']) as gh:
+        with patch.object(publish, 'gh', side_effect=[json.dumps(existing), '', '', json.dumps(uploaded_assets()), '']) as gh:
             publish.main()
         self.assertEqual(gh.call_args_list[1].args[:2], ('release', 'edit'))
 
@@ -115,11 +121,18 @@ class ReleaseTests(unittest.TestCase):
 
     def test_missing_or_wrong_digest_keeps_draft(self):
         for digest in [None, 'sha256:' + '0' * 64]:
-            response = json.loads(uploaded_assets())
-            response['assets'][0]['digest'] = digest
+            response = uploaded_assets()
+            response[0][0]['assets'][0]['digest'] = digest
             with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps(response)]) as gh, self.assertRaises(SystemExit):
                 publish.main()
             self.assertFalse(any('--draft=false' in c.args for c in gh.call_args_list))
+
+    def test_stops_if_uploaded_release_is_no_longer_a_draft(self):
+        response = uploaded_assets()
+        response[0][0]['draft'] = False
+        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps(response)]) as gh, self.assertRaises(SystemExit):
+            publish.main()
+        self.assertFalse(any('--draft=false' in c.args for c in gh.call_args_list))
 
 
 class SourceTests(unittest.TestCase):

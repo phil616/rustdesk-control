@@ -17,6 +17,13 @@ def gh(*args):
     return subprocess.check_output(['gh', *args], text=True)
 
 
+def find_release(repository, tag):
+    # The tag lookup only covers published releases. Listing with write access
+    # also returns drafts, and lookup errors must abort the release.
+    pages = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repository}/releases?per_page=100'))
+    return next((release for page in pages for release in page if release['tag_name'] == tag), None)
+
+
 def main():
     directory = Path('dist/release')
     if sorted(p.name for p in directory.iterdir()) != sorted(ASSETS):
@@ -27,10 +34,7 @@ def main():
         raise SystemExit(f'Managed updates are pinned to {REPOSITORY}')
     if not re.fullmatch(r'v' + re.escape(VERSION) + r'(?:-[0-9A-Za-z.-]+)?', tag):
         raise SystemExit('Release tag must match managed-client/core/VERSION')
-    # List first: unlike treating every `gh release view` failure as 404, network
-    # or authentication failures cannot accidentally start a new release here.
-    releases = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repository}/releases?per_page=100'))
-    existing = next((r for page in releases for r in page if r['tag_name'] == tag), None)
+    existing = find_release(repository, tag)
     if existing and not existing['draft']:
         raise SystemExit('Release already published; create a new tag instead of replacing binaries')
     if existing and any(a['name'] not in ASSETS for a in existing['assets']):
@@ -74,7 +78,10 @@ SHA-256:
         else:
             gh('release', 'edit', tag, '--notes-file', str(body))
         gh('release', 'upload', tag, *(str(directory / name) for name in ASSETS), '--clobber')
-        actual = json.loads(gh('api', f'repos/{repository}/releases/tags/{tag}'))['assets']
+        draft = find_release(repository, tag)
+        if not draft or not draft['draft']:
+            raise SystemExit('Expected an unpublished draft after uploading assets')
+        actual = draft['assets']
         if sorted(a['name'] for a in actual) != sorted(ASSETS):
             raise SystemExit('Asset validation failed; release remains a draft')
         for asset in actual:
