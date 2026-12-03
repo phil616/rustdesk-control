@@ -1,0 +1,154 @@
+diff --git a/src/common.rs b/src/common.rs
+index 9c76f41..76b98ca 100644
+--- a/src/common.rs
++++ b/src/common.rs
+@@ -1,6 +1,6 @@
+ use clap::App;
+ use hbb_common::{
+-    allow_err, anyhow::{Context, Result}, get_version_number, log, tokio, ResultType
++    anyhow::{Context, Result}, log, tokio, ResultType,
+ };
+ use ini::Ini;
+ use sodiumoxide::crypto::sign;
+@@ -188,31 +188,3 @@ pub async fn listen_signal() -> Result<()> {
+     let () = std::future::pending().await;
+     unreachable!();
+ }
+-
+-
+-pub fn check_software_update() {
+-    const ONE_DAY_IN_SECONDS: u64 = 60 * 60 * 24;
+-    std::thread::spawn(move || loop {
+-        std::thread::spawn(move || allow_err!(check_software_update_()));
+-        std::thread::sleep(std::time::Duration::from_secs(ONE_DAY_IN_SECONDS));
+-    });
+-}
+-
+-#[tokio::main(flavor = "current_thread")]
+-async fn check_software_update_() -> hbb_common::ResultType<()> {
+-    let (request, url) = hbb_common::version_check_request(hbb_common::VER_TYPE_RUSTDESK_SERVER.to_string());
+-    let latest_release_response = reqwest::Client::builder().build()?
+-        .post(url)
+-        .json(&request)
+-        .send()
+-        .await?;
+-
+-    let bytes = latest_release_response.bytes().await?;
+-    let resp: hbb_common::VersionCheckResponse = serde_json::from_slice(&bytes)?;
+-    let response_url = resp.url;
+-    let latest_release_version = response_url.rsplit('/').next().unwrap_or_default();
+-    if get_version_number(&latest_release_version) > get_version_number(crate::version::VERSION) {
+-       log::info!("new version is available: {}", latest_release_version);
+-    }
+-    Ok(())
+-}
+\ No newline at end of file
+diff --git a/src/main.rs b/src/main.rs
+index 8a0ff24..2cbd9c9 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -31,7 +31,6 @@ fn main() -> ResultType<()> {
+     }
+     let rmem = get_arg("rmem").parse::<usize>().unwrap_or(RMEM);
+     let serial: i32 = get_arg("serial").parse().unwrap_or(0);
+-    crate::common::check_software_update();
+     RendezvousServer::start(port, serial, &get_arg_or("key", "-".to_owned()), rmem)?;
+     Ok(())
+ }
+diff --git a/src/relay_server.rs b/src/relay_server.rs
+index 0ec190a..062ef68 100644
+--- a/src/relay_server.rs
++++ b/src/relay_server.rs
+@@ -25,13 +25,18 @@ use std::{
+     io::prelude::*,
+     io::Error,
+     net::SocketAddr,
+-    sync::atomic::{AtomicUsize, Ordering},
++    sync::{
++        atomic::{AtomicUsize, Ordering},
++        Arc,
++    },
+ };
+
+ type Usage = (usize, usize, usize, usize);
+
++type WaitingPeer = (Arc<()>, Box<dyn StreamTrait>);
++
+ lazy_static::lazy_static! {
+-    static ref PEERS: Mutex<HashMap<String, Box<dyn StreamTrait>>> = Default::default();
++    static ref PEERS: Mutex<HashMap<String, WaitingPeer>> = Default::default();
+     static ref USAGE: RwLock<HashMap<String, Usage>> = Default::default();
+     static ref BLACKLIST: RwLock<HashSet<String>> = Default::default();
+     static ref BLOCKLIST: RwLock<HashSet<String>> = Default::default();
+@@ -432,8 +437,9 @@ async fn make_pair_(stream: impl StreamTrait, addr: SocketAddr, key: &str, limit
+                     return;
+                 }
+                 if !rf.uuid.is_empty() {
+-                    let mut peer = PEERS.lock().await.remove(&rf.uuid);
+-                    if let Some(peer) = peer.as_mut() {
++                    let mut peers = PEERS.lock().await;
++                    if let Some((_, mut peer)) = peers.remove(&rf.uuid) {
++                        drop(peers);
+                         log::info!("Relayrequest {} from {} got paired", rf.uuid, addr);
+                         let id = format!("{}:{}", addr.ip(), addr.port());
+                         USAGE.write().await.insert(id.clone(), Default::default());
+@@ -442,7 +448,7 @@ async fn make_pair_(stream: impl StreamTrait, addr: SocketAddr, key: &str, limit
+                             stream.set_raw();
+                             log::info!("Both are raw");
+                         }
+-                        if let Err(err) = relay(addr, &mut stream, peer, limiter, id.clone()).await
++                        if let Err(err) = relay(addr, &mut stream, &mut peer, limiter, id.clone()).await
+                         {
+                             log::info!("Relay of {} closed: {}", addr, err);
+                         } else {
+@@ -451,9 +457,17 @@ async fn make_pair_(stream: impl StreamTrait, addr: SocketAddr, key: &str, limit
+                         USAGE.write().await.remove(&id);
+                     } else {
+                         log::info!("New relay request {} from {}", rf.uuid, addr);
+-                        PEERS.lock().await.insert(rf.uuid.clone(), Box::new(stream));
++                        let generation = Arc::new(());
++                        peers.insert(rf.uuid.clone(), (generation.clone(), Box::new(stream)));
++                        drop(peers);
+                         sleep(30.).await;
+-                        PEERS.lock().await.remove(&rf.uuid);
++                        let mut peers = PEERS.lock().await;
++                        if peers
++                            .get(&rf.uuid)
++                            .is_some_and(|(current, _)| Arc::ptr_eq(current, &generation))
++                        {
++                            peers.remove(&rf.uuid);
++                        }
+                     }
+                 }
+             }
+diff --git a/src/rendezvous_server.rs b/src/rendezvous_server.rs
+index dff45eb..fd61cb4 100644
+--- a/src/rendezvous_server.rs
++++ b/src/rendezvous_server.rs
+@@ -428,11 +428,11 @@ impl RendezvousServer {
+                     // UDP PunchHoleRequest is intentionally unsupported.
+                     // The supported client path sends PunchHoleRequest over TCP/WS.
+                 }
+-                Some(rendezvous_message::Union::PunchHoleSent(phs)) => {
+-                    self.handle_hole_sent(phs, addr, Some(socket)).await?;
++                Some(rendezvous_message::Union::PunchHoleSent(_)) => {
++                    // UDP PunchHoleSent is intentionally unsupported to avoid UDP reflection/amplification
+                 }
+-                Some(rendezvous_message::Union::LocalAddr(la)) => {
+-                    self.handle_local_addr(la, addr, Some(socket)).await?;
++                Some(rendezvous_message::Union::LocalAddr(_)) => {
++                    // UDP LocalAddr is intentionally unsupported to avoid UDP reflection/amplification
+                 }
+                 Some(rendezvous_message::Union::ConfigureUpdate(mut cu)) => {
+                     if try_into_v4(addr).ip().is_loopback() && cu.serial > self.inner.serial {
+@@ -498,6 +498,10 @@ impl RendezvousServer {
+                     if let Some(peer) = self.pm.get_in_memory(&rf.id).await {
+                         let mut msg_out = RendezvousMessage::new();
+                         rf.socket_addr = AddrMangle::encode(addr).into();
++                        rf.token.clear();
++                        // These two server-owned fields are unknown to the 1.1.16 schema.
++                        rf.special_fields.mut_unknown_fields().remove(9); // control_permissions
++                        rf.special_fields.mut_unknown_fields().remove(10); // controlled_context
+                         msg_out.set_request_relay(rf);
+                         let peer_addr = peer.read().await.socket_addr;
+                         self.tx.send(Data::Msg(msg_out.into(), peer_addr)).ok();

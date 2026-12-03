@@ -26,8 +26,15 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re, urllib.parse
-          if not re.fullmatch(r'v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?', os.environ['TAG']):
-              raise SystemExit('Use a version tag such as v1.0.0 or v1.0.0-rc.1')
+          from pathlib import Path
+          version = Path('managed-client/core/VERSION').read_text().strip()
+          tag = re.fullmatch(r'v(\d+\.\d+\.\d+)(?:-[0-9A-Za-z.-]+)?', os.environ['TAG'])
+          if not tag:
+              raise SystemExit('Use a version tag such as v1.4.10 or v1.4.10-rc.1')
+          if tag[1] != version:
+              raise SystemExit('Release tag must match managed-client/core/VERSION')
+          if os.environ['GITHUB_REPOSITORY'] != 'phil616/rustdesk-control':
+              raise SystemExit('Managed updates are pinned to phil616/rustdesk-control')
           url = urllib.parse.urlsplit(os.environ['CONTROL_URL'])
           if url.scheme != 'https' or not url.hostname or url.username or url.password or url.path not in ('', '/') or url.query or url.fragment:
               raise SystemExit('Set repository variable RUSTDESK_CONTROL_URL to a valid HTTPS origin')
@@ -117,7 +124,7 @@ jobs:
         run: |
           ./scripts/build-client.ps1 -VcpkgRoot $env:RDC_VCPKG_ROOT
           New-Item -ItemType Directory -Force dist/release | Out-Null
-          Copy-Item dist/windows-x64/rustdesk-managed-1.4.9-x86_64.msi dist/release/rustdesk-managed-windows-amd64.msi
+          Copy-Item dist/windows-x64/rustdesk-managed-windows-amd64.msi dist/release/rustdesk-managed-windows-amd64.msi
       - name: Verify MSI installation and portable blocking
         shell: pwsh
         run: ./scripts/test-windows-msi.ps1

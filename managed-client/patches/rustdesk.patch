@@ -1,7 +1,31 @@
 diff --git a/Cargo.lock b/Cargo.lock
-index 5717717..c2dd5e2 100644
+index 5717717..377b6b2 100644
 --- a/Cargo.lock
 +++ b/Cargo.lock
+@@ -959,9 +959,9 @@ checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+
+ [[package]]
+ name = "bytes"
+-version = "1.10.1"
++version = "1.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d71b6127be86fdcfddb610f7182ac57211d4b18a3e9c82eb2d17662f2227ad6a"
++checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
+ dependencies = [
+  "serde 1.0.228",
+ ]
+@@ -1814,9 +1814,9 @@ dependencies = [
+
+ [[package]]
+ name = "crossbeam-epoch"
+-version = "0.9.18"
++version = "0.9.20"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5b82ac4a3c2ca9c3460964f020e1402edd5753411d7737aa39c3714ad1b5420e"
++checksum = "2d6914041f254d6e9176c01941b21115dcfb7089e55135a35411081bd106ef3f"
+ dependencies = [
+  "crossbeam-utils",
+ ]
 @@ -2329,7 +2329,7 @@ version = "0.5.2"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "330c60081dcc4c72131f8eb70510f1ac07223e5d4163db481a04a0befcffa412"
@@ -9,7 +33,7 @@ index 5717717..c2dd5e2 100644
 - "libloading 0.7.4",
 + "libloading 0.8.4",
  ]
- 
+
  [[package]]
 @@ -2694,7 +2694,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
@@ -18,12 +42,12 @@ index 5717717..c2dd5e2 100644
 - "windows-sys 0.60.2",
 + "windows-sys 0.61.2",
  ]
- 
+
  [[package]]
 @@ -3019,6 +3019,16 @@ dependencies = [
   "time 0.1.45",
  ]
- 
+
 +[[package]]
 +name = "fs2"
 +version = "0.4.3"
@@ -44,12 +68,12 @@ index 5717717..c2dd5e2 100644
 - "windows-targets 0.48.5",
 + "windows-targets 0.52.6",
  ]
- 
+
  [[package]]
 @@ -4711,6 +4721,22 @@ dependencies = [
   "libc",
  ]
- 
+
 +[[package]]
 +name = "managed-control-core"
 +version = "1.0.0"
@@ -69,6 +93,18 @@ index 5717717..c2dd5e2 100644
  [[package]]
  name = "matches"
  version = "0.1.10"
+@@ -6643,9 +6669,9 @@ dependencies = [
+
+ [[package]]
+ name = "quinn-proto"
+-version = "0.11.13"
++version = "0.11.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f1906b49b0c3bc04b5fe5d86a77925ae6524a19b816ae38ce1e426255f1d8a31"
++checksum = "4fcb935c5bec503c2f0e306bdd3e58bb9029dcb14fa8d9ac76e3a5256ac0763e"
+ dependencies = [
+  "bytes",
+  "getrandom 0.3.2",
 @@ -7300,6 +7326,7 @@ dependencies = [
   "libxdo-sys",
   "mac_address",
@@ -84,24 +120,51 @@ index 5717717..c2dd5e2 100644
 - "windows-sys 0.60.2",
 + "windows-sys 0.61.2",
  ]
- 
+
  [[package]]
-@@ -7491,7 +7518,7 @@ dependencies = [
+@@ -7466,11 +7493,12 @@ dependencies = [
+
+ [[package]]
+ name = "rustls-pki-types"
+-version = "1.11.0"
++version = "1.15.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "917ce264624a4b4db1c364dcc35bfca9ded014d0a958cd47ad3e960e988ea51c"
++checksum = "2f4925028c7eb5d1fcdaf196971378ed9d2c1c4efc7dc5d011256f76c99c0a96"
+ dependencies = [
+  "web-time",
++ "zeroize",
+ ]
+
+ [[package]]
+@@ -7491,7 +7519,7 @@ dependencies = [
   "security-framework 3.5.1",
   "security-framework-sys",
   "webpki-root-certs",
 - "windows-sys 0.60.2",
 + "windows-sys 0.61.2",
  ]
- 
+
  [[package]]
+@@ -7502,9 +7530,9 @@ checksum = "f87165f0995f63a9fbeea62b64d10b4d9d8e78ec6d7d51fb2125fda7bb36788f"
+
+ [[package]]
+ name = "rustls-webpki"
+-version = "0.103.3"
++version = "0.103.16"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e4a72fe2bcf7a6ac6fd7d0b9e5cb68aeb7d4c0a0271730218b3e92d43b4eb435"
++checksum = "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
+ dependencies = [
+  "ring",
+  "rustls-pki-types",
 diff --git a/Cargo.toml b/Cargo.toml
-index d909ec3..f75c4a8 100644
+index d909ec3..044f58f 100644
 --- a/Cargo.toml
 +++ b/Cargo.toml
 @@ -21,6 +21,7 @@ name = "service"
  path = "src/service.rs"
- 
+
  [features]
 +managed-control = ["flutter", "dep:managed-control-core", "hbb_common/managed-control"]
  inline = []
@@ -109,21 +172,51 @@ index d909ec3..f75c4a8 100644
  use_rubato = ["rubato"]
 @@ -44,6 +45,7 @@ screencapturekit = ["cpal/screencapturekit"]
  # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
- 
+
  [dependencies]
 +managed-control-core = { path = "src/managed_control", optional = true }
  async-trait = "0.1"
  scrap = { path = "libs/scrap", features = ["wayland"] }
  hbb_common = { path = "libs/hbb_common" }
-@@ -202,7 +204,7 @@ android-wakelock = { git = "https://github.com/rustdesk-org/android-wakelock" }
- 
+@@ -130,6 +132,7 @@ windows = { version = "0.61", features = [
+     "Win32_System_IO",
+     "Win32_System_Memory",
+     "Win32_System_Pipes",
++    "Win32_System_SystemServices",
+     "Win32_System_Threading",
+     "Win32_UI_Shell",
+ ] }
+@@ -202,7 +205,7 @@ android-wakelock = { git = "https://github.com/rustdesk-org/android-wakelock" }
+
  [workspace]
  members = ["libs/scrap", "libs/hbb_common", "libs/enigo", "libs/clipboard", "libs/virtual_display", "libs/virtual_display/dylib", "libs/portable", "libs/remote_printer"]
 -exclude = ["vdi/host", "examples/custom_plugin"]
 +exclude = ["src/managed_control", "vdi/host", "examples/custom_plugin"]
- 
+
  # Patch libxdo-sys to use a stub implementation that doesn't require libxdo
  # This allows building and running on systems without libxdo installed (e.g., Wayland-only)
+diff --git a/flutter/lib/desktop/pages/desktop_home_page.dart b/flutter/lib/desktop/pages/desktop_home_page.dart
+index 42ec100..cfd8212 100644
+--- a/flutter/lib/desktop/pages/desktop_home_page.dart
++++ b/flutter/lib/desktop/pages/desktop_home_page.dart
+@@ -437,7 +437,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
+       final isToUpdate = (isWindows || isMacOS) && bind.mainIsInstalled();
+       String btnText = isToUpdate ? 'Update' : 'Download';
+       GestureTapCallback onPressed = () async {
+-        final Uri url = Uri.parse('https://rustdesk.com/download');
++        final Uri url = Uri.parse(updateUrl);
+         await launchUrl(url);
+       };
+       if (isToUpdate) {
+@@ -453,7 +453,7 @@ class _DesktopHomePageState extends State<DesktopHomePage>
+           closeButton: true,
+           help: isToUpdate ? 'Changelog' : null,
+           link: isToUpdate
+-              ? 'https://github.com/rustdesk/rustdesk/releases/tag/${bind.mainGetNewVersion()}'
++              ? updateUrl
+               : null);
+     }
+     if (systemError.isNotEmpty) {
 diff --git a/flutter/lib/desktop/pages/desktop_setting_page.dart b/flutter/lib/desktop/pages/desktop_setting_page.dart
 index 8cd640f..e23090b 100644
 --- a/flutter/lib/desktop/pages/desktop_setting_page.dart
@@ -163,12 +256,1785 @@ index 8cd640f..e23090b 100644
            Column(
              crossAxisAlignment: CrossAxisAlignment.start,
              children: [
+diff --git a/flutter/lib/desktop/widgets/update_progress.dart b/flutter/lib/desktop/widgets/update_progress.dart
+index 93f661b..6a6b112 100644
+--- a/flutter/lib/desktop/widgets/update_progress.dart
++++ b/flutter/lib/desktop/widgets/update_progress.dart
+@@ -11,7 +11,7 @@ final _isExtracting = false.obs;
+
+ void handleUpdate(String releasePageUrl) {
+   _isExtracting.value = false;
+-  String downloadUrl = releasePageUrl.replaceAll('tag', 'download');
++  String downloadUrl = releasePageUrl.replaceFirst('/releases/tag/', '/releases/download/');
+   String version = downloadUrl.substring(downloadUrl.lastIndexOf('/') + 1);
+   final String downloadFile =
+       bind.mainGetCommonSync(key: 'download-file-$version');
+diff --git a/libs/clipboard/src/platform/unix/filetype.rs b/libs/clipboard/src/platform/unix/filetype.rs
+index 8436ba0..ca5cc0a 100644
+--- a/libs/clipboard/src/platform/unix/filetype.rs
++++ b/libs/clipboard/src/platform/unix/filetype.rs
+@@ -1,4 +1,7 @@
+-use super::{FLAGS_FD_ATTRIBUTES, FLAGS_FD_LAST_WRITE, FLAGS_FD_UNIX_MODE, LDAP_EPOCH_DELTA};
++use super::{
++    FILE_NAME_FIELD_SIZE, FLAGS_FD_ATTRIBUTES, FLAGS_FD_LAST_WRITE, FLAGS_FD_UNIX_MODE,
++    LDAP_EPOCH_DELTA,
++};
+ use crate::CliprdrError;
+ use hbb_common::{
+     bytes::{Buf, Bytes},
+@@ -47,6 +50,23 @@ pub struct FileDescription {
+     pub perm: u16,
+ }
+
++pub(super) fn validate_file_name(name: &str) -> Result<(), CliprdrError> {
++    if matches!(name.as_bytes(), [letter, b':', b'/', ..] if letter.is_ascii_alphabetic())
++        || name
++            .split('/')
++            .any(|component| component.is_empty() || component == ".")
++    {
++        return Err(CliprdrError::InvalidRequest {
++            description: "clipboard file name is not a normalized relative path".to_string(),
++        });
++    }
++    hbb_common::fs::validate_file_name_no_traversal(name).map_err(|error| {
++        CliprdrError::InvalidRequest {
++            description: error.to_string(),
++        }
++    })
++}
++
+ impl FileDescription {
+     fn parse_file_descriptor(
+         bytes: &mut Bytes,
+@@ -68,13 +88,21 @@ impl FileDescription {
+         // file size
+         let file_size_high = bytes.get_u32_le();
+         let file_size_low = bytes.get_u32_le();
+-        // utf16 file name, double \0 terminated, in 520 bytes block
++        // NUL-terminated UTF-16 file name in a fixed-size field.
+         // read with another pointer, and advance the main pointer
+         let block = bytes.clone();
+-        bytes.advance(520);
++        bytes.advance(FILE_NAME_FIELD_SIZE);
+
+-        let block = &block[..520];
+-        let wstr = WStr::from_utf16le(block).map_err(|e| {
++        let block = &block[..FILE_NAME_FIELD_SIZE];
++        let utf16_unit_size = std::mem::size_of::<u16>();
++        let name_end = block
++            .chunks_exact(utf16_unit_size)
++            .position(|unit| unit == [0_u8, 0_u8])
++            .ok_or_else(|| CliprdrError::InvalidRequest {
++                description: "clipboard file name is not null-terminated".to_string(),
++            })?
++            * utf16_unit_size;
++        let wstr = WStr::from_utf16le(&block[..name_end]).map_err(|e| {
+             log::error!("cannot convert file descriptor path: {:?}", e);
+             CliprdrError::ConversionFailure
+         })?;
+@@ -136,7 +164,8 @@ impl FileDescription {
+         };
+
+         let name = wstr.to_utf8().replace('\\', "/");
+-        let name = PathBuf::from(name.trim_end_matches('\0'));
++        validate_file_name(&name)?;
++        let name = PathBuf::from(name);
+
+         let desc = FileDescription {
+             conn_id,
+@@ -186,3 +215,81 @@ impl FileDescription {
+         Ok(files)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::mem::size_of;
++
++    const PDU_HEADER_SIZE: usize = size_of::<u32>();
++    const DESCRIPTOR_SIZE: usize = 592;
++    const ATTRIBUTES_OFFSET: usize = PDU_HEADER_SIZE + 36;
++    const NAME_OFFSET: usize = PDU_HEADER_SIZE + 72;
++    const FILE_NAME_CODE_UNITS: usize = 260;
++    const INVALID_UTF16_UNIT: u16 = 0xdc00;
++    const FILE_ATTRIBUTE_NORMAL: u32 = 0x80;
++
++    fn descriptor_pdu(name: &str) -> Vec<u8> {
++        let mut pdu = vec![0_u8; PDU_HEADER_SIZE + DESCRIPTOR_SIZE];
++        pdu[..PDU_HEADER_SIZE].copy_from_slice(&1_u32.to_le_bytes());
++        pdu[PDU_HEADER_SIZE..PDU_HEADER_SIZE + size_of::<u32>()]
++            .copy_from_slice(&FLAGS_FD_ATTRIBUTES.to_le_bytes());
++        pdu[ATTRIBUTES_OFFSET..ATTRIBUTES_OFFSET + size_of::<u32>()]
++            .copy_from_slice(&FILE_ATTRIBUTE_NORMAL.to_le_bytes());
++        for (index, unit) in name.encode_utf16().enumerate() {
++            let offset = NAME_OFFSET + index * size_of::<u16>();
++            pdu[offset..offset + size_of::<u16>()].copy_from_slice(&unit.to_le_bytes());
++        }
++        pdu
++    }
++
++    fn parse_name(name: &str) -> Result<Vec<FileDescription>, CliprdrError> {
++        FileDescription::parse_file_descriptors(descriptor_pdu(name), 0)
++    }
++
++    #[test]
++    fn rejects_unsafe_file_names() {
++        for name in [
++            "../payload",
++            "/tmp/payload",
++            "C:\\payload",
++            "folder//payload",
++            "folder/./payload",
++            "folder/",
++            "",
++            ".",
++        ] {
++            assert!(matches!(
++                parse_name(name),
++                Err(CliprdrError::InvalidRequest { .. })
++            ));
++        }
++    }
++
++    #[test]
++    fn accepts_nested_relative_file_name() {
++        let files = parse_name("folder\\nested\\file.txt").unwrap();
++        assert_eq!(files[0].name, PathBuf::from("folder/nested/file.txt"));
++    }
++
++    #[test]
++    fn ignores_data_after_null_terminator() {
++        let name = "file.txt";
++        let mut pdu = descriptor_pdu(name);
++        let padding_offset = NAME_OFFSET + (name.encode_utf16().count() + 1) * size_of::<u16>();
++        pdu[padding_offset..padding_offset + size_of::<u16>()]
++            .copy_from_slice(&INVALID_UTF16_UNIT.to_le_bytes());
++
++        let files = FileDescription::parse_file_descriptors(pdu, 0).unwrap();
++        assert_eq!(files[0].name, PathBuf::from("file.txt"));
++    }
++
++    #[test]
++    fn rejects_non_terminated_file_name() {
++        let name = "a".repeat(FILE_NAME_CODE_UNITS);
++        assert!(matches!(
++            parse_name(&name),
++            Err(CliprdrError::InvalidRequest { .. })
++        ));
++    }
++}
+diff --git a/libs/clipboard/src/platform/unix/local_file.rs b/libs/clipboard/src/platform/unix/local_file.rs
+index 50c67b6..36728e1 100644
+--- a/libs/clipboard/src/platform/unix/local_file.rs
++++ b/libs/clipboard/src/platform/unix/local_file.rs
+@@ -1,4 +1,7 @@
+-use super::{BLOCK_SIZE, LDAP_EPOCH_DELTA};
++use super::{
++    filetype::validate_file_name, BLOCK_SIZE, FILE_NAME_CODE_UNITS, FILE_NAME_FIELD_SIZE,
++    LDAP_EPOCH_DELTA,
++};
+ use crate::{
+     platform::unix::{
+         FLAGS_FD_ATTRIBUTES, FLAGS_FD_LAST_WRITE, FLAGS_FD_PROGRESSUI, FLAGS_FD_SIZE,
+@@ -21,15 +24,19 @@ use std::{
+ };
+ use utf16string::WString;
+
++const FILE_DESCRIPTOR_SIZE: usize = 592;
++const MAX_FILE_NAME_CODE_UNITS: usize = FILE_NAME_CODE_UNITS - 1;
++const UTF16_CODE_UNIT_SIZE: usize = std::mem::size_of::<u16>();
++
+ #[derive(Debug)]
+ pub(super) struct LocalFile {
+-    pub relative_root: PathBuf,
+     pub path: PathBuf,
+
+     pub handle: Option<BufReader<File>>,
+     pub offset: AtomicU64,
+
+     pub name: String,
++    descriptor_name: String,
+     pub size: u64,
+     pub last_write_time: SystemTime,
+     pub is_dir: bool,
+@@ -42,7 +49,38 @@ pub(super) struct LocalFile {
+ }
+
+ impl LocalFile {
++    fn descriptor_name_too_long_error() -> CliprdrError {
++        CliprdrError::InvalidRequest {
++            description: format!(
++                "clipboard file name exceeds {MAX_FILE_NAME_CODE_UNITS} UTF-16 code units"
++            ),
++        }
++    }
++
++    fn validated_descriptor_name(
++        relative_root: &Path,
++        path: &Path,
++    ) -> Result<String, CliprdrError> {
++        let descriptor_path =
++            path.strip_prefix(relative_root)
++                .map_err(|_| CliprdrError::InvalidRequest {
++                    description: "clipboard file path is outside its relative root".to_string(),
++                })?;
++        if descriptor_path.is_absolute() {
++            return Err(CliprdrError::InvalidRequest {
++                description: "clipboard file path must be relative".to_string(),
++            });
++        }
++        let descriptor_name = descriptor_path.to_string_lossy().into_owned();
++        validate_file_name(&descriptor_name)?;
++        if descriptor_name.encode_utf16().count() > MAX_FILE_NAME_CODE_UNITS {
++            return Err(Self::descriptor_name_too_long_error());
++        }
++        Ok(descriptor_name)
++    }
++
+     pub fn try_open(relative_root: &Path, path: &Path) -> Result<Self, CliprdrError> {
++        let descriptor_name = Self::validated_descriptor_name(relative_root, path)?;
+         let mt = std::fs::metadata(path).map_err(|e| CliprdrError::FileError {
+             path: path.to_string_lossy().to_string(),
+             err: e,
+@@ -70,11 +108,11 @@ impl LocalFile {
+
+         Ok(Self {
+             name,
+-            relative_root: relative_root.to_path_buf(),
+             path: path.to_path_buf(),
+             handle,
+             offset,
+             size,
++            descriptor_name,
+             last_write_time,
+             is_dir,
+             read_only,
+@@ -85,17 +123,37 @@ impl LocalFile {
+             normal,
+         })
+     }
+-    pub fn as_bin(&self) -> Vec<u8> {
+-        let mut buf = BytesMut::with_capacity(592);
+
++    fn put_descriptor_name(&self, buf: &mut BytesMut) -> Result<(), CliprdrError> {
++        validate_file_name(&self.descriptor_name)?;
++        let wstr: WString<utf16string::LE> = WString::from(&self.descriptor_name);
++        let name = wstr.as_bytes();
++        let Some(name_field_size) = name.len().checked_add(UTF16_CODE_UNIT_SIZE) else {
++            return Err(Self::descriptor_name_too_long_error());
++        };
++        if name_field_size > FILE_NAME_FIELD_SIZE {
++            return Err(Self::descriptor_name_too_long_error());
++        }
++        log::trace!(
++            "put file to list: name_len {}, name {}",
++            name.len(),
++            &self.name
++        );
++        buf.put(name);
++        buf.put_u16_le(0);
++        buf.put_bytes(0, FILE_NAME_FIELD_SIZE - name_field_size);
++        Ok(())
++    }
++
++    pub fn as_bin(&self) -> Result<Vec<u8>, CliprdrError> {
++        let mut buf = BytesMut::with_capacity(FILE_DESCRIPTOR_SIZE);
+         let read_only_flag = if self.read_only { 0x1 } else { 0 };
+         let hidden_flag = if self.hidden { 0x2 } else { 0 };
+         let system_flag = if self.system { 0x4 } else { 0 };
+         let directory_flag = if self.is_dir { 0x10 } else { 0 };
+         let archive_flag = if self.archive { 0x20 } else { 0 };
+         let normal_flag = if self.normal { 0x80 } else { 0 };
+-
+-        let file_attributes: u32 = read_only_flag
++        let file_attributes = read_only_flag
+             | hidden_flag
+             | system_flag
+             | directory_flag
+@@ -112,23 +170,6 @@ impl LocalFile {
+
+         let size_high = (self.size >> 32) as u32;
+         let size_low = (self.size & (u32::MAX as u64)) as u32;
+-
+-        let path = self
+-            .path
+-            .strip_prefix(&self.relative_root)
+-            .unwrap_or(&self.path)
+-            .to_string_lossy()
+-            .into_owned();
+-
+-        let wstr: WString<utf16string::LE> = WString::from(&path);
+-        let name = wstr.as_bytes();
+-
+-        log::trace!(
+-            "put file to list: name_len {}, name {}",
+-            name.len(),
+-            &self.name
+-        );
+-
+         let flags = FLAGS_FD_SIZE
+             | FLAGS_FD_LAST_WRITE
+             | FLAGS_FD_ATTRIBUTES
+@@ -157,12 +198,10 @@ impl LocalFile {
+         buf.put_u32_le(size_high);
+         // file size (low)
+         buf.put_u32_le(size_low);
+-        // put name and padding to 520 bytes
+-        let name_len = name.len();
+-        buf.put(name);
+-        buf.put(&vec![0u8; 520 - name_len][..]);
++        // Put the null-terminated name and padding into the fixed-size field.
++        self.put_descriptor_name(&mut buf)?;
+
+-        buf.to_vec()
++        Ok(buf.to_vec())
+     }
+
+     #[inline]
+@@ -263,20 +302,18 @@ pub(super) fn construct_file_list(paths: &[PathBuf]) -> Result<Vec<LocalFile>, C
+     }
+
+     let mut file_list = Vec::new();
+-    let mut visited = HashSet::new();
+
+-    let relative_root = paths
+-        .first()
+-        .ok_or(CliprdrError::InvalidRequest {
++    if paths.is_empty() {
++        return Err(CliprdrError::InvalidRequest {
+             description: "empty file list".to_string(),
+-        })?
+-        .parent()
+-        .ok_or(CliprdrError::InvalidRequest {
+-            description: "empty parent".to_string(),
+-        })?
+-        .to_path_buf();
++        });
++    }
+     for path in paths {
+-        constr_file_lst(&relative_root, path, &mut file_list, &mut visited)?;
++        let relative_root = path.parent().ok_or(CliprdrError::InvalidRequest {
++            description: "empty parent".to_string(),
++        })?;
++        let mut visited = HashSet::new();
++        constr_file_lst(relative_root, path, &mut file_list, &mut visited)?;
+     }
+     Ok(file_list)
+ }
+@@ -284,7 +321,7 @@ pub(super) fn construct_file_list(paths: &[PathBuf]) -> Result<Vec<LocalFile>, C
+ #[cfg(test)]
+ mod file_list_test {
+     use std::{
+-        path::PathBuf,
++        path::{Path, PathBuf},
+         sync::atomic::{AtomicU64, Ordering},
+     };
+
+@@ -292,7 +329,7 @@ mod file_list_test {
+
+     use crate::{platform::unix::filetype::FileDescription, CliprdrError};
+
+-    use super::LocalFile;
++    use super::{LocalFile, FILE_DESCRIPTOR_SIZE, MAX_FILE_NAME_CODE_UNITS, UTF16_CODE_UNIT_SIZE};
+
+     #[inline]
+     fn generate_tree(prefix: &str) -> Vec<LocalFile> {
+@@ -304,10 +341,10 @@ mod file_list_test {
+         #[inline]
+         fn generate_file(path: &str, name: &str, is_dir: bool) -> LocalFile {
+             LocalFile {
+-                relative_root: PathBuf::from("."),
+                 path: PathBuf::from(path),
+                 handle: None,
+                 name: name.to_string(),
++                descriptor_name: path.to_string(),
+                 size: 0,
+                 offset: AtomicU64::new(0),
+                 last_write_time: std::time::SystemTime::UNIX_EPOCH,
+@@ -352,29 +389,22 @@ mod file_list_test {
+         let mut pdu = BytesMut::with_capacity(4 + 592 * tree.len());
+         pdu.put_u32_le(tree.len() as u32);
+         for file in tree {
+-            pdu.put(file.as_bin().as_slice());
++            pdu.put(file.as_bin()?.as_slice());
+         }
+
+         let parsed = FileDescription::parse_file_descriptors(pdu.to_vec(), 0)?;
+         assert_eq!(parsed.len(), 4);
+
+-        if !prefix.is_empty() {
+-            assert_eq!(parsed[0].name.to_str().unwrap(), format!("{}", prefix));
+-            assert_eq!(
+-                parsed[1].name.to_str().unwrap(),
+-                format!("{}/a.txt", prefix)
+-            );
+-            assert_eq!(parsed[2].name.to_str().unwrap(), format!("{}/b", prefix));
+-            assert_eq!(
+-                parsed[3].name.to_str().unwrap(),
+-                format!("{}/b/c.txt", prefix)
+-            );
+-        } else {
+-            assert_eq!(parsed[0].name.to_str().unwrap(), ".");
+-            assert_eq!(parsed[1].name.to_str().unwrap(), "a.txt");
+-            assert_eq!(parsed[2].name.to_str().unwrap(), "b");
+-            assert_eq!(parsed[3].name.to_str().unwrap(), "b/c.txt");
+-        }
++        assert_eq!(parsed[0].name.to_str().unwrap(), format!("{}", prefix));
++        assert_eq!(
++            parsed[1].name.to_str().unwrap(),
++            format!("{}/a.txt", prefix)
++        );
++        assert_eq!(parsed[2].name.to_str().unwrap(), format!("{}/b", prefix));
++        assert_eq!(
++            parsed[3].name.to_str().unwrap(),
++            format!("{}/b/c.txt", prefix)
++        );
+
+         assert!(parsed[0].perm & 0o777 == 0o754);
+         assert!(parsed[1].perm & 0o777 == 0o754);
+@@ -386,10 +416,52 @@ mod file_list_test {
+
+     #[test]
+     fn test_parse_file_descriptors() -> Result<(), CliprdrError> {
+-        as_bin_parse_test("")?;
+-        as_bin_parse_test("/")?;
+         as_bin_parse_test("test")?;
+-        as_bin_parse_test("/test")?;
++        as_bin_parse_test("test/nested")?;
++        Ok(())
++    }
++
++    #[test]
++    fn rejects_file_outside_relative_root() {
++        let result = LocalFile::try_open(Path::new("/relative/root"), Path::new("/other/file"));
++        assert!(matches!(result, Err(CliprdrError::InvalidRequest { .. })));
++
++        let result = LocalFile::try_open(
++            Path::new("relative/root"),
++            Path::new("relative/root/../outside"),
++        );
++        assert!(matches!(result, Err(CliprdrError::InvalidRequest { .. })));
++
++        let mut file = generate_tree("root").remove(0);
++        file.descriptor_name = "../outside".to_string();
++        assert!(matches!(
++            file.as_bin(),
++            Err(CliprdrError::InvalidRequest { .. })
++        ));
++    }
++
++    #[test]
++    fn validates_utf16_descriptor_name_length() -> Result<(), CliprdrError> {
++        let validate = |name: &str| {
++            let path = Path::new("root").join(name);
++            LocalFile::validated_descriptor_name(Path::new("root"), &path)
++        };
++        let valid_name = validate(&"a".repeat(MAX_FILE_NAME_CODE_UNITS))?;
++        let oversized_name = "a".repeat(MAX_FILE_NAME_CODE_UNITS + 1);
++        let invalid_name = validate(&oversized_name);
++        let mut valid_file = generate_tree("").remove(0);
++        valid_file.descriptor_name = valid_name;
++        let valid_descriptor = valid_file.as_bin()?;
++        valid_file.descriptor_name = oversized_name;
++        let invalid_descriptor = valid_file.as_bin();
++
++        assert_eq!(valid_descriptor.len(), FILE_DESCRIPTOR_SIZE);
++        assert!(valid_descriptor.ends_with(&[0_u8; UTF16_CODE_UNIT_SIZE]));
++        assert!(invalid_name.is_err());
++        assert!(matches!(
++            invalid_descriptor,
++            Err(CliprdrError::InvalidRequest { .. })
++        ));
+         Ok(())
+     }
+
+diff --git a/libs/clipboard/src/platform/unix/macos/paste_task.rs b/libs/clipboard/src/platform/unix/macos/paste_task.rs
+index 33a11ed..5885ea6 100644
+--- a/libs/clipboard/src/platform/unix/macos/paste_task.rs
++++ b/libs/clipboard/src/platform/unix/macos/paste_task.rs
+@@ -2,10 +2,10 @@ use crate::{
+     platform::unix::{FileDescription, FileType, BLOCK_SIZE},
+     send_data, ClipboardFile, CliprdrError, ProgressPercent,
+ };
+-use hbb_common::{allow_err, log, tokio::time::Instant};
++use hbb_common::{allow_err, fs::join_validated_path, log, tokio::time::Instant};
+ use std::{
+     cmp::min,
+-    fs::{File, FileTimes},
++    fs::{File, FileTimes, OpenOptions},
+     io::{BufWriter, Write},
+     os::macos::fs::FileTimesExt,
+     path::{Path, PathBuf},
+@@ -27,6 +27,10 @@ const RECEIVE_WAIT_TIMEOUT: Duration = Duration::from_millis(5_000);
+ const TIMESTAMP_FOR_FILE_PROGRESS_COMPLETED: u64 = 443779200;
+ const ATTR_PROGRESS_FRACTION_COMPLETED: &str = "com.apple.progress.fractionCompleted";
+
++fn create_new_file(path: impl AsRef<Path>) -> std::io::Result<File> {
++    OpenOptions::new().write(true).create_new(true).open(path)
++}
++
+ pub struct FileContentsResponse {
+     pub conn_id: i32,
+     pub msg_flags: i32,
+@@ -117,7 +121,15 @@ impl PasteTask {
+             target_dir,
+             files,
+         };
+-        task_handle.update_next(0).ok();
++        // Path validation and creation are not atomic. Local filesystem changes can
++        // invalidate checked paths, and entries created before an error are not rolled back.
++        if let Err(error) = task_handle
++            .validate_paths()
++            .and_then(|_| task_handle.update_next(0))
++        {
++            log::error!("Failed to initialize paste task: {}", &error);
++            task_handle.on_error(error);
++        }
+         if task_handle.is_finished() {
+             task_handle.on_finished();
+         } else {
+@@ -250,6 +262,13 @@ impl PasteTask {
+ }
+
+ impl PasteTaskHandle {
++    fn validate_paths(&self) -> Result<(), CliprdrError> {
++        for file in &self.files {
++            Self::join_file_path(&self.target_dir, &file.name)?;
++        }
++        Ok(())
++    }
++
+     fn update_next(&mut self, size: u64) -> Result<(), CliprdrError> {
+         if self.is_finished() {
+             return Ok(());
+@@ -259,7 +278,7 @@ impl PasteTaskHandle {
+         let is_start = self.progress.list_index == -1;
+         if is_start || (self.progress.offset + size) >= self.progress.download_file_size {
+             if !is_start {
+-                self.on_done();
++                self.on_done()?;
+             }
+             for i in (self.progress.list_index + 1)..self.files.len() as i32 {
+                 let Some(file_desc) = self.files.get(i as usize) else {
+@@ -270,14 +289,12 @@ impl PasteTaskHandle {
+                 match file_desc.kind {
+                     FileType::File => {
+                         if file_desc.size == 0 {
+-                            if let Some(new_file_path) =
+-                                Self::get_new_filename(&self.target_dir, file_desc)
+-                            {
+-                                if let Ok(f) = std::fs::File::create(&new_file_path) {
+-                                    f.set_len(0).ok();
+-                                    Self::set_file_metadata(&f, file_desc);
+-                                }
+-                            };
++                            let path = Self::join_file_path(&self.target_dir, &file_desc.name)?;
++                            if let Some(path) = Self::get_new_filename(path, file_desc) {
++                                let f = create_new_file(&path)
++                                    .map_err(|err| CliprdrError::FileError { path, err })?;
++                                Self::set_file_metadata(&f, file_desc);
++                            }
+                         } else {
+                             self.progress.list_index = i;
+                             self.progress.offset = 0;
+@@ -286,10 +303,11 @@ impl PasteTaskHandle {
+                         }
+                     }
+                     FileType::Directory => {
+-                        let path = self.target_dir.join(&file_desc.name);
+-                        if !path.exists() {
+-                            std::fs::create_dir_all(path).ok();
+-                        }
++                        let path = Self::join_file_path(&self.target_dir, &file_desc.name)?;
++                        std::fs::create_dir_all(&path).map_err(|err| CliprdrError::FileError {
++                            path: path.to_string_lossy().to_string(),
++                            err,
++                        })?;
+                     }
+                     FileType::Symlink => {
+                         // to-do: handle symlink
+@@ -362,9 +380,7 @@ impl PasteTaskHandle {
+             });
+         };
+
+-        let original_file_path = self
+-            .target_dir
+-            .join(&file.name)
++        let original_file_path = Self::join_file_path(&self.target_dir, &file.name)?
+             .to_string_lossy()
+             .to_string();
+         let Some(download_file_path) = Self::get_first_filename(
+@@ -391,7 +407,7 @@ impl PasteTaskHandle {
+                 });
+             }
+         }
+-        match std::fs::File::create(&download_file_path) {
++        match create_new_file(&download_file_path) {
+             Ok(handle) => {
+                 let writer = BufWriter::with_capacity(BLOCK_SIZE as usize * 2, handle);
+                 self.progress.download_file_index = self.progress.list_index;
+@@ -446,6 +462,15 @@ impl PasteTaskHandle {
+         None
+     }
+
++    fn join_file_path(target_dir: &PathBuf, name: &Path) -> Result<PathBuf, CliprdrError> {
++        let name = name.to_str().ok_or_else(|| CliprdrError::InvalidRequest {
++            description: "clipboard file name is not valid UTF-8".to_string(),
++        })?;
++        join_validated_path(target_dir, name).map_err(|error| CliprdrError::InvalidRequest {
++            description: error.to_string(),
++        })
++    }
++
+     fn progress_percent(&self) -> ProgressPercent {
+         let percent = self.progress.current_size as f64 / self.progress.total_size as f64;
+         ProgressPercent {
+@@ -476,8 +501,12 @@ impl PasteTaskHandle {
+     fn on_finished(&mut self) {
+         if self.progress.error.is_some() {
+             self.on_cancelled();
+-        } else {
+-            self.on_done();
++            return;
++        }
++        if let Err(error) = self.on_done() {
++            log::error!("Failed to finish paste task: {}", &error);
++            self.on_error(error);
++            return;
+         }
+         if self.progress.current_size != self.progress.total_size {
+             self.progress.error = Some(CliprdrError::InvalidRequest {
+@@ -496,15 +525,16 @@ impl PasteTaskHandle {
+         std::fs::remove_file(&self.progress.download_file_path).ok();
+     }
+
+-    fn on_done(&mut self) {
++    fn on_done(&mut self) -> Result<(), CliprdrError> {
+         self.update_progress_completed(Some(1.0));
+         Self::remove_progress_completed(&self.progress.download_file_path);
+
+         let Some(file) = self.progress.file_handle.as_mut() else {
+-            return;
++            return Ok(());
+         };
+         if self.progress.download_file_index == PasteTask::INVALID_FILE_INDEX {
+-            return;
++            log::error!("Invalid download file index");
++            return Ok(());
+         }
+
+         if let Err(e) = file.flush() {
+@@ -518,26 +548,26 @@ impl PasteTaskHandle {
+                 "Failed to get file description: {}",
+                 self.progress.download_file_index
+             );
+-            return;
++            return Ok(());
+         };
+-        let Some(rename_to_path) = Self::get_new_filename(&self.target_dir, file_desc) else {
+-            return;
++        let path = Self::join_file_path(&self.target_dir, &file_desc.name)?;
++        let Some(rename_to_path) = Self::get_new_filename(path, file_desc) else {
++            return Ok(());
+         };
+-        match std::fs::rename(&self.progress.download_file_path, &rename_to_path) {
+-            Ok(_) => Self::set_file_metadata2(&rename_to_path, file_desc),
+-            Err(e) => {
+-                log::error!("Failed to rename file: {:?}", e);
++        std::fs::rename(&self.progress.download_file_path, &rename_to_path).map_err(|err| {
++            CliprdrError::FileError {
++                path: rename_to_path.clone(),
++                err,
+             }
+-        }
++        })?;
++        Self::set_file_metadata2(&rename_to_path, file_desc);
+         self.progress.download_file_path = "".to_owned();
+         self.progress.download_file_index = PasteTask::INVALID_FILE_INDEX;
++        Ok(())
+     }
+
+-    fn get_new_filename(target_dir: &PathBuf, file_desc: &FileDescription) -> Option<String> {
+-        let mut rename_to_path = target_dir
+-            .join(&file_desc.name)
+-            .to_string_lossy()
+-            .to_string();
++    fn get_new_filename(path: PathBuf, file_desc: &FileDescription) -> Option<String> {
++        let mut rename_to_path = path.to_string_lossy().to_string();
+         if Path::new(&rename_to_path).exists() {
+             let Some(new_path) = Self::get_first_filename(rename_to_path.clone(), file_desc.kind)
+             else {
+@@ -637,3 +667,122 @@ impl PasteTaskHandle {
+         Ok(())
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::os::unix::fs::symlink;
++
++    struct TestDirectory(PathBuf);
++
++    impl Drop for TestDirectory {
++        fn drop(&mut self) {
++            std::fs::remove_dir_all(&self.0).ok();
++        }
++    }
++
++    fn test_directories() -> (TestDirectory, PathBuf, PathBuf) {
++        let temp = TestDirectory(std::env::temp_dir().join(uuid::Uuid::new_v4().to_string()));
++        std::fs::create_dir(&temp.0).unwrap();
++        let target = temp.0.join("target");
++        let outside = temp.0.join("outside");
++        std::fs::create_dir(&target).unwrap();
++        std::fs::create_dir(&outside).unwrap();
++        (temp, target, outside)
++    }
++
++    fn file_description(name: &str, kind: FileType, size: u64) -> FileDescription {
++        FileDescription {
++            conn_id: 0,
++            name: PathBuf::from(name),
++            kind,
++            atime: SystemTime::UNIX_EPOCH,
++            last_modified: SystemTime::UNIX_EPOCH,
++            last_metadata_changed: SystemTime::UNIX_EPOCH,
++            creation_time: SystemTime::UNIX_EPOCH,
++            size,
++            perm: 0,
++        }
++    }
++
++    fn paste_task_handle(target_dir: PathBuf, files: Vec<FileDescription>) -> PasteTaskHandle {
++        PasteTaskHandle {
++            progress: PasteTaskProgress {
++                list_index: -1,
++                offset: 0,
++                total_size: files.iter().map(|file| file.size).sum(),
++                current_size: 0,
++                last_sent_time: Instant::now(),
++                download_file_index: PasteTask::INVALID_FILE_INDEX,
++                download_file_size: 0,
++                download_file_path: String::new(),
++                download_file_current_size: 0,
++                file_handle: None,
++                error: None,
++                is_canceled: false,
++            },
++            target_dir,
++            files,
++        }
++    }
++
++    #[test]
++    fn validates_all_paths_before_creating_files() {
++        let (_temp, target, outside) = test_directories();
++        symlink(&outside, target.join("link")).unwrap();
++
++        let files = vec![
++            file_description("created.txt", FileType::File, 0),
++            file_description("link/escaped", FileType::Directory, 0),
++        ];
++        let mut task = paste_task_handle(target.clone(), files);
++
++        assert!(matches!(
++            task.validate_paths().and_then(|_| task.update_next(0)),
++            Err(CliprdrError::InvalidRequest { .. })
++        ));
++        assert!(!target.join("created.txt").exists());
++        assert!(!outside.join("escaped").exists());
++    }
++
++    #[test]
++    fn final_path_validation_failure_marks_task_failed_and_removes_download() {
++        let (_temp, target, outside) = test_directories();
++
++        let download_path = target.join("file.rddownload");
++        let download_file = create_new_file(&download_path).unwrap();
++        let files = vec![file_description("link/file.txt", FileType::File, 1)];
++        let mut task = paste_task_handle(target.clone(), files);
++        task.progress.list_index = 1;
++        task.progress.current_size = 1;
++        task.progress.download_file_index = 0;
++        task.progress.download_file_size = 1;
++        task.progress.download_file_path = download_path.to_string_lossy().to_string();
++        task.progress.download_file_current_size = 1;
++        task.progress.file_handle = Some(BufWriter::new(download_file));
++        symlink(&outside, target.join("link")).unwrap();
++
++        task.on_finished();
++
++        assert!(matches!(
++            task.progress.error,
++            Some(CliprdrError::InvalidRequest { .. })
++        ));
++        assert!(!download_path.exists());
++        assert!(!outside.join("file.txt").exists());
++    }
++
++    #[test]
++    fn rejects_symlink_component_when_creating_directory() {
++        let (_temp, target, outside) = test_directories();
++        symlink(&outside, target.join("link")).unwrap();
++
++        let directory = file_description("link/escaped", FileType::Directory, 0);
++        let mut task = paste_task_handle(target, vec![directory]);
++        assert!(matches!(
++            task.update_next(0),
++            Err(CliprdrError::InvalidRequest { .. })
++        ));
++        assert!(!outside.join("escaped").exists());
++    }
++}
+diff --git a/libs/clipboard/src/platform/unix/mod.rs b/libs/clipboard/src/platform/unix/mod.rs
+index de5917f..b908f3e 100644
+--- a/libs/clipboard/src/platform/unix/mod.rs
++++ b/libs/clipboard/src/platform/unix/mod.rs
+@@ -34,6 +34,10 @@ pub const FILECONTENTS_FORMAT_NAME: &str = "FileContents";
+ /// block size for fuse, align to our asynchronic request size over FileContentsRequest.
+ pub(crate) const BLOCK_SIZE: u32 = 4 * 1024 * 1024;
+
++/// `FILEDESCRIPTORW::cFileName` capacity, including the trailing NUL code unit.
++pub(super) const FILE_NAME_CODE_UNITS: usize = 260;
++pub(super) const FILE_NAME_FIELD_SIZE: usize = FILE_NAME_CODE_UNITS * std::mem::size_of::<u16>();
++
+ // begin of epoch used by microsoft
+ // 1601-01-01 00:00:00 + LDAP_EPOCH_DELTA*(100 ns) = 1970-01-01 00:00:00
+ const LDAP_EPOCH_DELTA: u64 = 116444772610000000;
+diff --git a/libs/clipboard/src/platform/unix/serv_files.rs b/libs/clipboard/src/platform/unix/serv_files.rs
+index 6fe6651..edd890d 100644
+--- a/libs/clipboard/src/platform/unix/serv_files.rs
++++ b/libs/clipboard/src/platform/unix/serv_files.rs
+@@ -93,13 +93,14 @@ impl ClipFiles {
+         Ok(())
+     }
+
+-    fn build_file_list_pdu(&mut self) {
++    fn build_file_list_pdu(&mut self) -> Result<(), CliprdrError> {
+         let mut data = BytesMut::with_capacity(4 + 592 * self.file_list.len());
+         data.put_u32_le(self.file_list.len() as u32);
+         for file in self.file_list.iter() {
+-            data.put(file.as_bin().as_slice());
++            data.put(file.as_bin()?.as_slice());
+         }
+-        self.files_pdu = data.to_vec()
++        self.files_pdu = data.to_vec();
++        Ok(())
+     }
+
+     fn get_files_for_audit(&self, request: &FileContentsRequest) -> Option<ClipboardFile> {
+@@ -212,13 +213,20 @@ impl ClipFiles {
+                         ),
+                     });
+                 }
+-                let read_size = if offset + length > file.size {
+-                    file.size - offset
+-                } else {
+-                    length
+-                };
+-
+-                let mut buf = vec![0u8; read_size as usize];
++                // Match the upstream clipboard range limit before allocating.
++                let read_size = length.min(file.size - offset);
++                if read_size > 16 * 1024 * 1024 {
++                    return Err(CliprdrError::InvalidRequest {
++                        description: "clipboard read exceeds the range limit".into(),
++                    });
++                }
++                let mut buf = Vec::new();
++                buf.try_reserve_exact(read_size as usize).map_err(|_| {
++                    CliprdrError::InvalidRequest {
++                        description: "cannot allocate clipboard read buffer".into(),
++                    }
++                })?;
++                buf.resize(read_size as usize, 0);
+
+                 file.read_exact_at(&mut buf, offset)?;
+
+@@ -265,8 +273,8 @@ pub fn read_file_contents(
+             file_idx: list_index as usize,
+         }
+     } else if dw_flags == 0x2 {
+-        let offset = (n_position_high as u64) << 32 | n_position_low as u64;
+-        let length = cb_requested as u64;
++        let offset = (n_position_high as u64) << 32 | u64::from(n_position_low as u32);
++        let length = u64::from(cb_requested as u32);
+
+         FileContentsRequest::Range {
+             stream_id,
+@@ -301,7 +309,7 @@ pub fn sync_files(files: &[String]) -> Result<(), CliprdrError> {
+         return Ok(());
+     }
+     files_lock.sync_files(files, current)?;
+-    Ok(files_lock.build_file_list_pdu())
++    files_lock.build_file_list_pdu()
+ }
+
+ pub fn get_file_list_pdu() -> Vec<u8> {
+diff --git a/libs/clipboard/src/platform/windows.rs b/libs/clipboard/src/platform/windows.rs
+index cdeb3e4..20c516d 100644
+--- a/libs/clipboard/src/platform/windows.rs
++++ b/libs/clipboard/src/platform/windows.rs
+@@ -521,6 +521,8 @@ extern "C" {
+     pub(crate) fn init_cliprdr(context: *mut CliprdrClientContext) -> BOOL;
+     pub(crate) fn uninit_cliprdr(context: *mut CliprdrClientContext) -> BOOL;
+     pub(crate) fn empty_cliprdr(context: *mut CliprdrClientContext, connID: UINT32) -> BOOL;
++    #[cfg(test)]
++    fn wf_cliprdr_file_descriptor_name_valid(name: *const WCHAR) -> BOOL;
+ }
+
+ unsafe impl Send for CliprdrClientContext {}
+@@ -1325,3 +1327,77 @@ extern "C" fn client_file_contents_response(
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::iter::once;
++
++    const FILE_NAME_CODE_UNITS: usize = 260;
++    const FILE_NAME_CASES: &[(&str, bool)] = &[
++        ("", false),
++        ("/absolute", false),
++        ("C:\\absolute", false),
++        ("dir\\..\\payload", false),
++        ("dir//payload", false),
++        ("file.", false),
++        ("file ", false),
++        (" report.txt", false),
++        (" NUL.txt", false),
++        ("dir\\ nested.txt", false),
++        ("CON", false),
++        ("nul.txt", false),
++        ("dir\\AUX.log", false),
++        ("PRN.tar.gz", false),
++        ("com1", false),
++        ("COM\u{00b9}.txt", false),
++        ("COM\u{00b2}.txt", false),
++        ("lpt9.log", false),
++        ("dir/LPT\u{00b3}", false),
++        ("CONIN$", false),
++        ("dir\\conout$", false),
++        ("CLOCK$", false),
++        ("bad<name", false),
++        ("bad>name", false),
++        ("bad:name", false),
++        ("bad\"name", false),
++        ("bad|name", false),
++        ("bad?name", false),
++        ("bad*name", false),
++        ("bad\u{0001}name", false),
++        ("dir\\bad\u{001f}name", false),
++        ("normal.txt", true),
++        (".gitignore", true),
++        ("dir\\nested file.txt", true),
++        ("dir/nested file.txt", true),
++        ("com10.txt", true),
++        ("auxiliary.log", true),
++        ("clock$.txt", true),
++        ("conin$.txt", true),
++    ];
++
++    fn file_descriptor_name_valid(name: &str) -> bool {
++        let wide_name: Vec<_> = name.encode_utf16().chain(once(0)).collect();
++        unsafe { wf_cliprdr_file_descriptor_name_valid(wide_name.as_ptr()) == TRUE }
++    }
++
++    #[test]
++    fn validates_file_descriptor_names() {
++        for &(name, expected) in FILE_NAME_CASES {
++            assert_eq!(
++                file_descriptor_name_valid(name),
++                expected,
++                "unexpected validity for {name:?}"
++            );
++        }
++    }
++
++    #[test]
++    fn rejects_non_terminated_file_descriptor_name() {
++        let wide_name = [WCHAR::from(b'a'); FILE_NAME_CODE_UNITS];
++        assert_eq!(
++            unsafe { wf_cliprdr_file_descriptor_name_valid(wide_name.as_ptr()) },
++            FALSE
++        );
++    }
++}
+diff --git a/libs/clipboard/src/windows/wf_cliprdr.c b/libs/clipboard/src/windows/wf_cliprdr.c
+index 78968ce..cdfedaf 100644
+--- a/libs/clipboard/src/windows/wf_cliprdr.c
++++ b/libs/clipboard/src/windows/wf_cliprdr.c
+@@ -27,6 +27,7 @@
+
+ #include <ole2.h>
+ #include <shlobj.h>
++#include <wchar.h>
+ #include <windows.h>
+ #include <winuser.h>
+ #include <tchar.h>
+@@ -49,6 +50,9 @@
+ #define WF_CLIPRDR_MAX_FORMAT_NAME_WCHARS 255u
+ /* Bound the peer-provided UTF-8 scan separately from the converted Windows name. */
+ #define WF_CLIPRDR_MAX_FORMAT_NAME_UTF8_BYTES (WF_CLIPRDR_MAX_FORMAT_NAME_WCHARS * 4u)
++#define WF_CLIPRDR_COM_LPT_PREFIX_LENGTH 3u
++static const WCHAR WF_CLIPRDR_SUPERSCRIPT_DIGITS[] = L"\x00B9\x00B2\x00B3";
++static const WCHAR WF_CLIPRDR_INVALID_FILE_NAME_CHARS[] = L"<>:\"|?*";
+
+ /* Validates the remote descriptor array size after cItems has been read safely. */
+ static BOOL wf_cliprdr_file_group_descriptor_size_valid(SIZE_T size, UINT count)
+@@ -69,6 +73,119 @@ static BOOL wf_cliprdr_file_group_descriptor_size_valid(SIZE_T size, UINT count)
+ 	return size >= descriptors_size;
+ }
+
++static BOOL wf_cliprdr_file_name_equals(const WCHAR *component, SIZE_T length,
++										const WCHAR *expected)
++{
++	SIZE_T expected_length = wcslen(expected);
++	SIZE_T i;
++
++	if (length != expected_length)
++		return FALSE;
++	for (i = 0; i < length; i++)
++	{
++		WCHAR value = component[i];
++		if (value >= L'a' && value <= L'z')
++			value -= L'a' - L'A';
++		if (value != expected[i])
++			return FALSE;
++	}
++	return TRUE;
++}
++
++/* Windows reserves COM/LPT followed by ASCII 1-9 or superscript 1, 2, and 3.
++ * https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file */
++static BOOL wf_cliprdr_file_name_numbered_device(const WCHAR *component, SIZE_T length)
++{
++	SIZE_T prefix_length = WF_CLIPRDR_COM_LPT_PREFIX_LENGTH;
++	return length == prefix_length + 1 &&
++		   (wf_cliprdr_file_name_equals(component, prefix_length, L"COM") ||
++			wf_cliprdr_file_name_equals(component, prefix_length, L"LPT")) &&
++		   ((component[prefix_length] >= L'1' && component[prefix_length] <= L'9') ||
++			wcschr(WF_CLIPRDR_SUPERSCRIPT_DIGITS, component[prefix_length]) != NULL);
++}
++
++/* CON/PRN/AUX/NUL/COM/LPT remain reserved when followed by an extension, so
++ * compare their portion before the first dot.
++ * https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
++ * CONIN$/CONOUT$ console device names:
++ * https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#consoles
++ * CLOCK$ reserved device name:
++ * https://learn.microsoft.com/en-us/biztalk/core/restrictions-when-configuring-the-file-adapter */
++static BOOL wf_cliprdr_file_name_reserved_device(const WCHAR *component, SIZE_T length)
++{
++	const WCHAR *dot = wmemchr(component, L'.', length);
++	SIZE_T base_length = dot ? (SIZE_T)(dot - component) : length;
++	return wf_cliprdr_file_name_equals(component, length, L"CONIN$") ||
++		   wf_cliprdr_file_name_equals(component, length, L"CONOUT$") ||
++		   wf_cliprdr_file_name_equals(component, length, L"CLOCK$") ||
++		   wf_cliprdr_file_name_equals(component, base_length, L"CON") ||
++		   wf_cliprdr_file_name_equals(component, base_length, L"PRN") ||
++		   wf_cliprdr_file_name_equals(component, base_length, L"AUX") ||
++		   wf_cliprdr_file_name_equals(component, base_length, L"NUL") ||
++		   wf_cliprdr_file_name_numbered_device(component, base_length);
++}
++
++static BOOL wf_cliprdr_file_name_component_valid(const WCHAR *component, SIZE_T length)
++{
++	SIZE_T i;
++
++	/* Windows removes leading/trailing ASCII spaces and trailing periods.
++	 * Reject them so a validated remote name cannot become a different local name.
++	 * https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/file-folder-name-whitespace-characters */
++	if (length == 0 || component[0] == L' ' || component[length - 1] == L'.' ||
++		component[length - 1] == L' ')
++		return FALSE;
++	/* Path separators are parsed by the caller; reject other Win32-reserved
++	 * punctuation and control characters here.
++	 * https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file */
++	for (i = 0; i < length; i++)
++	{
++		if (component[i] < L' ' ||
++			wcschr(WF_CLIPRDR_INVALID_FILE_NAME_CHARS, component[i]) != NULL)
++			return FALSE;
++	}
++	return !wf_cliprdr_file_name_reserved_device(component, length);
++}
++
++BOOL wf_cliprdr_file_descriptor_name_valid(const WCHAR *name)
++{
++	SIZE_T component_start = 0;
++	SIZE_T i;
++
++	if (!name || name[0] == L'\\' || name[0] == L'/')
++		return FALSE;
++
++	/* FILEDESCRIPTORW::cFileName is WCHAR[MAX_PATH]; reject names without a
++	 * terminator within that fixed field. */
++	for (i = 0; i < MAX_PATH; i++)
++	{
++		WCHAR value = name[i];
++		if (value != L'\0' && value != L'\\' && value != L'/')
++			continue;
++		if (!wf_cliprdr_file_name_component_valid(&name[component_start], i - component_start))
++			return FALSE;
++		if (value == L'\0')
++			return TRUE;
++		component_start = i + 1;
++	}
++
++	return FALSE;
++}
++
++static BOOL wf_cliprdr_file_group_descriptor_names_valid(
++	const FILEGROUPDESCRIPTORW *group, UINT count)
++{
++	UINT i;
++
++	for (i = 0; i < count; i++)
++	{
++		if (!wf_cliprdr_file_descriptor_name_valid(group->fgd[i].cFileName))
++			return FALSE;
++	}
++
++	return TRUE;
++}
++
+ static BOOL wf_cliprdr_bounded_strlen(const char *value, size_t max_len, size_t *len)
+ {
+ 	size_t i;
+@@ -232,6 +349,7 @@ struct _CliprdrStream
+ 	FILEDESCRIPTORW m_Dsc;
+ 	void *m_pData;
+ 	UINT32 m_connID;
++	UINT32 m_streamId;   // unique CLIPRDR streamId; avoids leaking a heap pointer
+ };
+ typedef struct _CliprdrStream CliprdrStream;
+
+@@ -277,6 +395,9 @@ struct wf_clipboard
+ 	HANDLE thread;
+ 	HANDLE formatDataRespEvent;
+ 	BOOL formatDataRespReceived;
++	SRWLOCK format_data_lock;
++	BOOL format_data_pending;
++	UINT32 format_data_conn_id;
+
+ 	LPDATAOBJECT data_obj;
+ 	HANDLE data_obj_mutex;
+@@ -285,6 +406,9 @@ struct wf_clipboard
+ 	char *req_fdata;
+ 	HANDLE req_fevent;
+ 	BOOL req_f_received;
++	UINT32 req_f_conn_id_expected;     // connID of the outstanding request
++	UINT32 req_f_stream_id_expected;   // streamId of the outstanding request; responses for another are dropped
++	LONG req_f_stream_id_seq;          // source of unique per-stream ids
+
+ 	size_t nFiles;
+ 	size_t file_array_size;
+@@ -315,7 +439,7 @@ static UINT32 get_remote_format_id(wfClipboard *clipboard, UINT32 local_format);
+ static UINT cliprdr_send_data_request(UINT32 connID, wfClipboard *clipboard, UINT32 format);
+ static UINT cliprdr_send_lock(wfClipboard *clipboard);
+ static UINT cliprdr_send_unlock(wfClipboard *clipboard);
+-static UINT cliprdr_send_request_filecontents(wfClipboard *clipboard, UINT32 connID, const void *streamid,
++static UINT cliprdr_send_request_filecontents(wfClipboard *clipboard, UINT32 connID, UINT32 streamId,
+ 											  ULONG index, UINT32 flag, DWORD positionhigh,
+ 											  DWORD positionlow, ULONG request);
+
+@@ -398,7 +522,7 @@ static ULONG STDMETHODCALLTYPE CliprdrStream_Release(IStream *This)
+ static HRESULT STDMETHODCALLTYPE CliprdrStream_Read(IStream *This, void *pv, ULONG cb,
+ 													ULONG *pcbRead)
+ {
+-	int ret;
++	UINT ret;
+ 	CliprdrStream *instance = (CliprdrStream *)This;
+ 	wfClipboard *clipboard;
+
+@@ -411,12 +535,23 @@ static HRESULT STDMETHODCALLTYPE CliprdrStream_Read(IStream *This, void *pv, ULO
+ 	if (instance->m_lOffset.QuadPart >= instance->m_lSize.QuadPart)
+ 		return S_FALSE;
+
+-	ret = cliprdr_send_request_filecontents(clipboard, instance->m_connID, (void *)This, instance->m_lIndex,
++	ret = cliprdr_send_request_filecontents(clipboard, instance->m_connID, instance->m_streamId, instance->m_lIndex,
+ 											FILECONTENTS_RANGE, instance->m_lOffset.HighPart,
+ 											instance->m_lOffset.LowPart, cb);
+
+-	if (ret < 0)
++	if (ret != CHANNEL_RC_OK)
++	{
++		free(clipboard->req_fdata);
++		clipboard->req_fdata = NULL;
+ 		return E_FAIL;
++	}
++
++	if (clipboard->req_fsize > cb)
++	{
++		free(clipboard->req_fdata);
++		clipboard->req_fdata = NULL;
++		return STG_E_READFAULT;
++	}
+
+ 	if (clipboard->req_fdata)
+ 	{
+@@ -628,6 +763,7 @@ static CliprdrStream *CliprdrStream_New(UINT32 connID, ULONG index, void *pData,
+ 			instance->m_pData = pData;
+ 			instance->m_lOffset.QuadPart = 0;
+ 			instance->m_connID = connID;
++			instance->m_streamId = (UINT32)InterlockedIncrement(&clipboard->req_f_stream_id_seq);
+
+ 			if (instance->m_Dsc.dwFlags & FD_ATTRIBUTES)
+ 			{
+@@ -638,16 +774,28 @@ static CliprdrStream *CliprdrStream_New(UINT32 connID, ULONG index, void *pData,
+ 			if (((instance->m_Dsc.dwFlags & FD_FILESIZE) == 0) && !isDir)
+ 			{
+ 				/* get content size of this stream */
+-				if (cliprdr_send_request_filecontents(clipboard, instance->m_connID, (void *)instance,
++				if (cliprdr_send_request_filecontents(clipboard, instance->m_connID, instance->m_streamId,
+ 													  instance->m_lIndex, FILECONTENTS_SIZE, 0, 0,
+ 													  8) == CHANNEL_RC_OK)
+ 				{
+ 					success = TRUE;
+ 				}
+
+-				if (clipboard->req_fdata != NULL)
++				if (clipboard->req_fdata != NULL && clipboard->req_fsize >= sizeof(LONGLONG))
++				{
++					LONGLONG sz = 0;
++					CopyMemory(&sz, clipboard->req_fdata, sizeof(sz));
++					if (sz < 0)
++						success = FALSE;
++					else
++						instance->m_lSize.QuadPart = sz;
++				}
++				else
++				{
++					success = FALSE;
++				}
++				if (clipboard->req_fdata)
+ 				{
+-					instance->m_lSize.QuadPart = *((LONGLONG *)clipboard->req_fdata);
+ 					free(clipboard->req_fdata);
+ 					clipboard->req_fdata = NULL;
+ 				}
+@@ -881,6 +1029,9 @@ static HRESULT STDMETHODCALLTYPE CliprdrDataObject_GetData(IDataObject *This, FO
+ 		if (!wf_cliprdr_file_group_descriptor_size_valid(hmem_size, stream_count))
+ 			return wf_cliprdr_fail_locked_file_descriptor_data(
+ 			    clipboard, pMedium, instance, NULL, 0, E_UNEXPECTED);
++		if (!wf_cliprdr_file_group_descriptor_names_valid(dsc, stream_count))
++			return wf_cliprdr_fail_locked_file_descriptor_data(
++			    clipboard, pMedium, instance, NULL, 0, E_UNEXPECTED);
+
+ 		streams = (IStream **)calloc(stream_count, sizeof(IStream *));
+ 		if (!streams)
+@@ -1752,12 +1903,22 @@ static UINT cliprdr_send_data_request(UINT32 connID, wfClipboard *clipboard, UIN
+ 	if (!clipboard || !clipboard->context || !clipboard->context->ClientFormatDataRequest)
+ 		return ERROR_INTERNAL_ERROR;
+
++	AcquireSRWLockExclusive(&clipboard->format_data_lock);
++	if (clipboard->format_data_pending || clipboard->hmem)
++	{
++		ReleaseSRWLockExclusive(&clipboard->format_data_lock);
++		return ERROR_BUSY;
++	}
+ 	rc = try_reset_event(clipboard->formatDataRespEvent);
+ 	if (rc != ERROR_SUCCESS)
+ 	{
++		ReleaseSRWLockExclusive(&clipboard->format_data_lock);
+ 		return rc;
+ 	}
+ 	clipboard->formatDataRespReceived = FALSE;
++	clipboard->format_data_conn_id = connID;
++	clipboard->format_data_pending = TRUE;
++	ReleaseSRWLockExclusive(&clipboard->format_data_lock);
+
+ 	remoteFormatId = get_remote_format_id(clipboard, formatId);
+
+@@ -1765,20 +1926,34 @@ static UINT cliprdr_send_data_request(UINT32 connID, wfClipboard *clipboard, UIN
+ 	formatDataRequest.requestedFormatId = remoteFormatId;
+ 	clipboard->requestedFormatId = formatId;
+ 	rc = clipboard->context->ClientFormatDataRequest(clipboard->context, &formatDataRequest);
+-	if (rc != ERROR_SUCCESS)
++	if (rc == ERROR_SUCCESS)
+ 	{
+-		return rc;
++		rc = wait_response_event(connID, clipboard, clipboard->formatDataRespEvent,
++			&clipboard->formatDataRespReceived, &clipboard->hmem);
+ 	}
+
+-	return wait_response_event(connID, clipboard, clipboard->formatDataRespEvent, &clipboard->formatDataRespReceived, &clipboard->hmem);
++	AcquireSRWLockExclusive(&clipboard->format_data_lock);
++	clipboard->format_data_pending = FALSE;
++	if (rc != ERROR_SUCCESS)
++	{
++		if (clipboard->hmem && GlobalFree(clipboard->hmem))
++			rc = ERROR_INTERNAL_ERROR;
++		else
++		{
++			clipboard->hmem = NULL;
++			clipboard->hmem_data_len = 0;
++		}
++	}
++	ReleaseSRWLockExclusive(&clipboard->format_data_lock);
++	return rc;
+ }
+
+-UINT cliprdr_send_request_filecontents(wfClipboard *clipboard, UINT32 connID, const void *streamid, ULONG index,
++static UINT cliprdr_send_request_filecontents(wfClipboard *clipboard, UINT32 connID, UINT32 streamId, ULONG index,
+ 									   UINT32 flag, DWORD positionhigh, DWORD positionlow,
+ 									   ULONG nreq)
+ {
+ 	UINT rc;
+-	CLIPRDR_FILE_CONTENTS_REQUEST fileContentsRequest;
++	CLIPRDR_FILE_CONTENTS_REQUEST fileContentsRequest = { 0 };
+
+ 	if (!clipboard || !clipboard->context || !clipboard->context->ClientFileContentsRequest)
+ 		return ERROR_INTERNAL_ERROR;
+@@ -1789,12 +1964,11 @@ UINT cliprdr_send_request_filecontents(wfClipboard *clipboard, UINT32 connID, co
+ 		return rc;
+ 	}
+ 	clipboard->req_f_received = FALSE;
++	clipboard->req_f_conn_id_expected = connID;
++	clipboard->req_f_stream_id_expected = streamId;
+
+ 	fileContentsRequest.connID = connID;
+-	// streamId is `IStream*` pointer, though it is not very good on a 64-bit system.
+-	// But it is OK, because it is only used to check if the stream is the same in
+-	// `wf_cliprdr_server_file_contents_request()` function.
+-	fileContentsRequest.streamId = (UINT32)(ULONG_PTR)streamid;
++	fileContentsRequest.streamId = streamId;
+ 	fileContentsRequest.listIndex = index;
+ 	fileContentsRequest.dwFlags = flag;
+ 	fileContentsRequest.nPositionLow = positionlow;
+@@ -2936,17 +3110,19 @@ wf_cliprdr_server_format_data_response(CliprdrClientContext *context,
+ 	do
+ 	{
+ 		if (!context || !formatDataResponse)
+-		{
+-			rc = ERROR_INTERNAL_ERROR;
+-			break;
+-		}
++			return ERROR_INVALID_PARAMETER;
+
+ 		clipboard = (wfClipboard *)context->Custom;
+ 		if (!clipboard)
++			return ERROR_INVALID_PARAMETER;
++		AcquireSRWLockExclusive(&clipboard->format_data_lock);
++		if (!clipboard->format_data_pending ||
++			clipboard->format_data_conn_id != formatDataResponse->connID)
+ 		{
+-			rc = ERROR_INTERNAL_ERROR;
+-			break;
++			ReleaseSRWLockExclusive(&clipboard->format_data_lock);
++			return ERROR_INVALID_DATA;
+ 		}
++		clipboard->format_data_pending = FALSE;
+ 		clipboard->hmem = NULL;
+ 		clipboard->hmem_data_len = 0;
+
+@@ -2994,6 +3170,7 @@ wf_cliprdr_server_format_data_response(CliprdrClientContext *context,
+ 		clipboard->formatDataRespReceived = TRUE;
+ 		rc = ERROR_INTERNAL_ERROR;
+ 	}
++	ReleaseSRWLockExclusive(&clipboard->format_data_lock);
+ 	return rc;
+ }
+
+@@ -3011,10 +3188,11 @@ wf_cliprdr_server_file_contents_request(CliprdrClientContext *context,
+ 	HRESULT hRet = S_OK;
+ 	FORMATETC vFormatEtc;
+ 	LPDATAOBJECT pDataObj = NULL;
+-	STGMEDIUM vStgMedium;
++	STGMEDIUM vStgMedium = { 0 };
+ 	BOOL bIsStreamFile = TRUE;
+ 	static LPSTREAM pStreamStc = NULL;
+ 	static UINT32 uStreamIdStc = 0;
++	static UINT32 uConnIdStc = 0;
+ 	wfClipboard *clipboard;
+ 	UINT rc = ERROR_INTERNAL_ERROR;
+ 	UINT sRc;
+@@ -3059,6 +3237,14 @@ wf_cliprdr_server_file_contents_request(CliprdrClientContext *context,
+ 		goto exit;
+ 	}
+
++	if ((fileContentsRequest->dwFlags != FILECONTENTS_SIZE &&
++		 fileContentsRequest->dwFlags != FILECONTENTS_RANGE) ||
++		(fileContentsRequest->dwFlags == FILECONTENTS_RANGE &&
++		 fileContentsRequest->cbRequested > 16u * 1024u * 1024u))
++	{
++		goto exit;
++	}
++
+ 	cbRequested = fileContentsRequest->cbRequested;
+ 	if (fileContentsRequest->dwFlags == FILECONTENTS_SIZE)
+ 		cbRequested = sizeof(UINT64);
+@@ -3088,7 +3274,8 @@ wf_cliprdr_server_file_contents_request(CliprdrClientContext *context,
+ 	vFormatEtc.lindex = fileContentsRequest->listIndex;
+ 	vFormatEtc.ptd = NULL;
+
+-	if ((uStreamIdStc != fileContentsRequest->streamId) || !pStreamStc)
++	if ((uStreamIdStc != fileContentsRequest->streamId) ||
++		(uConnIdStc != fileContentsRequest->connID) || !pStreamStc)
+ 	{
+ 		LPENUMFORMATETC pEnumFormatEtc;
+ 		ULONG CeltFetched;
+@@ -3119,6 +3306,7 @@ wf_cliprdr_server_file_contents_request(CliprdrClientContext *context,
+ 						{
+ 							pStreamStc = vStgMedium.pstm;
+ 							uStreamIdStc = fileContentsRequest->streamId;
++							uConnIdStc = fileContentsRequest->connID;
+ 							bIsStreamFile = TRUE;
+ 						}
+
+@@ -3282,6 +3470,9 @@ wf_cliprdr_server_file_contents_response(CliprdrClientContext *context,
+ 			rc = ERROR_INTERNAL_ERROR;
+ 			break;
+ 		}
++		if (fileContentsResponse->connID != clipboard->req_f_conn_id_expected ||
++			fileContentsResponse->streamId != clipboard->req_f_stream_id_expected)
++			return CHANNEL_RC_OK;
+ 		clipboard->req_fsize = 0;
+ 		clipboard->req_fdata = NULL;
+
+@@ -3292,6 +3483,13 @@ wf_cliprdr_server_file_contents_response(CliprdrClientContext *context,
+ 		}
+
+ 		clipboard->req_fsize = fileContentsResponse->cbRequested;
++		/*
++		 * Keep the zero-size allocation: supported Windows builds use the Microsoft
++		 * CRT, where malloc(0) returns a valid pointer. wait_response_event() also
++		 * uses a non-NULL req_fdata to recognize a successful zero-byte response.
++		 * The Rust FFI derives requestedData and cbRequested from the same Vec, so a
++		 * nonzero length cannot have a NULL data pointer on the normal call path.
++		 */
+ 		clipboard->req_fdata = (char *)malloc(fileContentsResponse->cbRequested);
+ 		if (!clipboard->req_fdata)
+ 		{
+@@ -3369,6 +3567,8 @@ BOOL wf_cliprdr_init(wfClipboard *clipboard, CliprdrClientContext *cliprdr)
+ 	if (!(clipboard->formatDataRespEvent = CreateEvent(NULL, TRUE, FALSE, NULL)))
+ 		goto error;
+ 	clipboard->formatDataRespReceived = FALSE;
++	InitializeSRWLock(&clipboard->format_data_lock);
++	clipboard->format_data_pending = FALSE;
+
+ 	if (!(clipboard->data_obj_mutex = CreateMutex(NULL, FALSE, "data_obj_mutex")))
+ 		goto error;
+diff --git a/libs/enigo/src/win/win_impl.rs b/libs/enigo/src/win/win_impl.rs
+index 41aca47..7bc54c7 100644
+--- a/libs/enigo/src/win/win_impl.rs
++++ b/libs/enigo/src/win/win_impl.rs
+@@ -39,6 +39,17 @@ fn mouse_event(flags: u32, data: u32, dx: i32, dy: i32) -> DWORD {
+     unsafe { SendInput(1, &mut input as LPINPUT, size_of::<INPUT>() as c_int) }
+ }
+
++// `v` comes from the remote peer unchecked, so scale in i64 to avoid overflow, and clamp to
++// the 0..=65535 range MOUSEEVENTF_ABSOLUTE takes.
++// `extent` is 0 when the virtual screen metrics are unavailable.
++fn to_absolute(v: i32, origin: i32, extent: i32) -> Option<i32> {
++    if extent <= 0 {
++        return None;
++    }
++    let abs = (v as i64 - origin as i64) * 65535 / extent as i64;
++    Some(abs.clamp(0, 65535) as i32)
++}
++
+ fn keybd_event(mut flags: u32, vk: u16, scan: u16) -> DWORD {
+     let mut scan = scan;
+     unsafe {
+@@ -126,13 +137,23 @@ impl MouseControllable for Enigo {
+     }
+
+     fn mouse_move_to(&mut self, x: i32, y: i32) {
++        let (left, top, width, height) = unsafe {
++            (
++                GetSystemMetrics(SM_XVIRTUALSCREEN),
++                GetSystemMetrics(SM_YVIRTUALSCREEN),
++                GetSystemMetrics(SM_CXVIRTUALSCREEN),
++                GetSystemMetrics(SM_CYVIRTUALSCREEN),
++            )
++        };
++        let (Some(dx), Some(dy)) = (to_absolute(x, left, width), to_absolute(y, top, height))
++        else {
++            return;
++        };
+         mouse_event(
+             MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK,
+             0,
+-            (x - unsafe { GetSystemMetrics(SM_XVIRTUALSCREEN) }) * 65535
+-                / unsafe { GetSystemMetrics(SM_CXVIRTUALSCREEN) },
+-            (y - unsafe { GetSystemMetrics(SM_YVIRTUALSCREEN) }) * 65535
+-                / unsafe { GetSystemMetrics(SM_CYVIRTUALSCREEN) },
++            dx,
++            dy,
+         );
+     }
+
+diff --git a/src/client.rs b/src/client.rs
+index dcd5941..69dc8dd 100644
+--- a/src/client.rs
++++ b/src/client.rs
+@@ -908,6 +908,7 @@ impl Client {
+         conn_type: ConnType,
+         ipv4: bool,
+     ) -> ResultType<Stream> {
++        crate::common::check_relay_uuid(&uuid)?;
+         let mut conn = connect_tcp(
+             ipv4_to_ipv6(check_port(relay_server, RELAY_PORT), ipv4),
+             CONNECT_TIMEOUT,
+@@ -1401,6 +1402,10 @@ impl AudioHandler {
+
+     /// Handle audio format and create an audio decoder.
+     pub fn handle_format(&mut self, f: AudioFormat) {
++        if !is_supported_audio_channel_count(f.channels) {
++            log::error!("Unsupported audio channel count: {}", f.channels);
++            return;
++        }
+         match AudioDecoder::new(f.sample_rate, if f.channels > 1 { Stereo } else { Mono }) {
+             Ok(d) => {
+                 let buffer = vec![0.; f.sample_rate as usize * f.channels as usize];
+@@ -1540,6 +1545,23 @@ impl AudioHandler {
+     }
+ }
+
++fn is_supported_audio_channel_count(channels: u32) -> bool {
++    (1..=2).contains(&channels)
++}
++
++#[cfg(test)]
++mod audio_format_tests {
++    use super::is_supported_audio_channel_count;
++
++    #[test]
++    fn only_mono_and_stereo_are_supported() {
++        assert!(is_supported_audio_channel_count(1));
++        assert!(is_supported_audio_channel_count(2));
++        assert!(!is_supported_audio_channel_count(0));
++        assert!(!is_supported_audio_channel_count(u32::MAX));
++    }
++}
++
+ /// Video handler for the [`Client`].
+ pub struct VideoHandler {
+     decoder: Decoder,
+@@ -4155,6 +4177,15 @@ pub mod peer_online {
+                 match msg_in.union {
+                     Some(rendezvous_message::Union::OnlineResponse(online_response)) => {
+                         let states = online_response.states;
++                        // One bit per ID, rounded up to whole bytes:
++                        // 0 IDs -> 0 bytes; 1..=8 -> 1; 9..=16 -> 2; 17..=24 -> 3.
++                        let required_len = ids.len().div_ceil(u8::BITS as usize);
++                        if states.len() < required_len {
++                            bail!(
++                                "Invalid online response: expected at least {required_len} state bytes, got {}",
++                                states.len()
++                            );
++                        }
+                         let mut onlines = Vec::new();
+                         let mut offlines = Vec::new();
+                         for i in 0..ids.len() {
+diff --git a/src/clipboard.rs b/src/clipboard.rs
+index 01dc0c9..c7c01d6 100644
+--- a/src/clipboard.rs
++++ b/src/clipboard.rs
+@@ -36,6 +36,17 @@ const CLIPBOARD_GET_MAX_RETRY: usize = 3;
+ #[cfg(not(target_os = "android"))]
+ const CLIPBOARD_GET_RETRY_INTERVAL_DUR: Duration = Duration::from_millis(33);
+
++#[cfg(not(target_os = "android"))]
++fn valid_rgba_dimensions(width: i32, height: i32, data_len: usize) -> Option<(usize, usize)> {
++    let width = usize::try_from(width).ok()?;
++    let height = usize::try_from(height).ok()?;
++    if width == 0 || height == 0 {
++        return None;
++    }
++    let expected_len = width.checked_mul(height)?.checked_mul(4)?;
++    (data_len == expected_len).then_some((width, height))
++}
++
+ #[cfg(not(target_os = "android"))]
+ const SUPPORTED_FORMATS: &[ClipboardFormat] = &[
+     ClipboardFormat::Text,
+@@ -722,11 +733,15 @@ mod proto {
+             Ok(ClipboardFormat::Text) => String::from_utf8(data).ok().map(ClipboardData::Text),
+             Ok(ClipboardFormat::Rtf) => String::from_utf8(data).ok().map(ClipboardData::Rtf),
+             Ok(ClipboardFormat::Html) => String::from_utf8(data).ok().map(ClipboardData::Html),
+-            Ok(ClipboardFormat::ImageRgba) => Some(ClipboardData::Image(arboard::ImageData::rgba(
+-                clipboard.width as _,
+-                clipboard.height as _,
+-                data.into(),
+-            ))),
++            Ok(ClipboardFormat::ImageRgba) => {
++                let (width, height) =
++                    super::valid_rgba_dimensions(clipboard.width, clipboard.height, data.len())?;
++                Some(ClipboardData::Image(arboard::ImageData::rgba(
++                    width,
++                    height,
++                    data.into(),
++                )))
++            }
+             Ok(ClipboardFormat::ImagePng) => {
+                 Some(ClipboardData::Image(arboard::ImageData::png(data.into())))
+             }
+@@ -770,6 +785,22 @@ mod proto {
+     }
+ }
+
++#[cfg(all(test, not(target_os = "android")))]
++mod rgba_tests {
++    use super::valid_rgba_dimensions;
++
++    #[test]
++    fn validates_dimensions_against_content_length() {
++        assert_eq!(valid_rgba_dimensions(1, 1, 4), Some((1, 1)));
++        assert_eq!(valid_rgba_dimensions(1, 1, 3), None);
++        assert_eq!(valid_rgba_dimensions(-1, 1, 4), None);
++        assert_eq!(valid_rgba_dimensions(0, 1, 0), None);
++        assert_eq!(valid_rgba_dimensions(i32::MAX, i32::MAX, 4), None);
++        #[cfg(target_pointer_width = "32")]
++        assert_eq!(valid_rgba_dimensions(i32::MAX, 2, 0), None);
++    }
++}
++
+ #[cfg(target_os = "android")]
+ pub fn handle_msg_clipboard(mut cb: Clipboard) {
+     use hbb_common::protobuf::Message;
+diff --git a/src/clipboard_file.rs b/src/clipboard_file.rs
+index 4fa64e2..4bd779a 100644
+--- a/src/clipboard_file.rs
++++ b/src/clipboard_file.rs
+@@ -224,6 +224,13 @@ pub fn msg_2_clip(msg: Cliprdr) -> Option<ClipboardFile> {
+     }
+ }
+
++pub fn is_file_data_request(msg: &Cliprdr) -> bool {
++    matches!(
++        msg.union,
++        Some(cliprdr::Union::FormatDataRequest(_)) | Some(cliprdr::Union::FileContentsRequest(_))
++    )
++}
++
+ #[cfg(feature = "unix-file-copy-paste")]
+ pub mod unix_file_clip {
+     use super::*;
+@@ -433,3 +440,52 @@ pub mod unix_file_clip {
+         vec![]
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn is_request(clip: ClipboardFile) -> bool {
++        match clip_2_msg(clip).union {
++            Some(message::Union::Cliprdr(msg)) => is_file_data_request(&msg),
++            _ => false,
++        }
++    }
++
++    #[test]
++    fn test_is_file_data_request() {
++        assert!(is_request(ClipboardFile::FormatDataRequest {
++            requested_format_id: 0,
++        }));
++        assert!(is_request(ClipboardFile::FileContentsRequest {
++            stream_id: 0,
++            list_index: 0,
++            dw_flags: 0,
++            n_position_low: 0,
++            n_position_high: 0,
++            cb_requested: 0,
++            have_clip_data_id: false,
++            clip_data_id: 0,
++        }));
++
++        // Messages that carry the peer's own clipboard files must stay allowed.
++        assert!(!is_request(ClipboardFile::MonitorReady));
++        assert!(!is_request(ClipboardFile::FormatList {
++            format_list: vec![],
++        }));
++        assert!(!is_request(ClipboardFile::FormatListResponse {
++            msg_flags: 0
++        }));
++        assert!(!is_request(ClipboardFile::FormatDataResponse {
++            msg_flags: 0,
++            format_data: vec![],
++        }));
++        assert!(!is_request(ClipboardFile::FileContentsResponse {
++            msg_flags: 0,
++            stream_id: 0,
++            requested_data: vec![],
++        }));
++        assert!(!is_request(ClipboardFile::TryEmpty));
++        assert!(!is_request(ClipboardFile::Files { files: vec![] }));
++    }
++}
 diff --git a/src/common.rs b/src/common.rs
-index b875d54..b447e82 100644
+index b875d54..dcfbed4 100644
 --- a/src/common.rs
 +++ b/src/common.rs
-@@ -2271,6 +2271,10 @@ pub fn get_hwid() -> Bytes {
- 
+@@ -121,7 +121,16 @@ impl Drop for SimpleCallOnReturn {
+     }
+ }
+
++/// `sodium_init()` chooses libsodium's implementations, so it runs before anything else uses the
++/// library: a later call swaps Poly1305 under a computation another thread is in the middle of.
++pub fn init_sodium() {
++    if hbb_common::sodiumoxide::init().is_err() {
++        log::error!("Failed to initialize libsodium");
++    }
++}
++
+ pub fn global_init() -> bool {
++    init_sodium();
+     #[cfg(target_os = "linux")]
+     {
+         if !crate::platform::linux::is_x11() {
+@@ -910,6 +919,20 @@ pub fn increase_port<T: std::string::ToString>(host: T, offset: i32) -> String {
+     hbb_common::socket_client::increase_port(host, offset)
+ }
+
++/// A relay uuid arrives from the network and is sent on to the relay address, so bound what it
++/// may carry; it is an opaque pairing key, so do not pin today's UUID format.
++pub fn check_relay_uuid(uuid: &str) -> ResultType<()> {
++    if uuid.is_empty()
++        || uuid.len() > 128
++        || !uuid
++            .bytes()
++            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
++    {
++        bail!("invalid relay uuid (length {})", uuid.len());
++    }
++    Ok(())
++}
++
+ pub const POSTFIX_SERVICE: &'static str = "_service";
+
+ #[inline]
+@@ -948,6 +971,20 @@ pub fn check_software_update() {
+     }
+ }
+
++// Managed builds never call the upstream version service, even on errors.
++#[cfg(feature = "managed-control")]
++pub fn do_check_software_update() -> hbb_common::ResultType<()> {
++    let result = crate::managed_control::check_update();
++    #[cfg(feature = "flutter")]
++    {
++        let url = SOFTWARE_UPDATE_URL.lock().unwrap().clone();
++        let data = serde_json::json!({"name": "check_software_update_finish", "url": url});
++        let _ = crate::flutter::push_global_event(crate::flutter::APP_TYPE_MAIN, data.to_string());
++    }
++    result
++}
++
++#[cfg(not(feature = "managed-control"))]
+ // No need to check `danger_accept_invalid_cert` for now.
+ // Because the url is always `https://api.rustdesk.com/version/latest`.
+ #[tokio::main(flavor = "current_thread")]
+@@ -2271,6 +2308,10 @@ pub fn get_hwid() -> Bytes {
+
  #[inline]
  pub fn get_builtin_option(key: &str) -> String {
 +    #[cfg(feature = "managed-control")]
@@ -178,114 +2044,6 @@ index b875d54..b447e82 100644
      config::BUILTIN_SETTINGS
          .read()
          .unwrap()
-diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
-index 0777443..5d8ddef 100644
---- a/src/flutter_ffi.rs
-+++ b/src/flutter_ffi.rs
-@@ -2811,6 +2811,13 @@ pub fn main_get_printer_names() -> SyncReturn<String> {
- }
- 
- pub fn main_get_common(key: String) -> String {
-+    #[cfg(all(feature = "managed-control", not(any(target_os = "android", target_os = "ios"))))]
-+    match key.as_str() {
-+        "managed-control-notice" => return crate::managed_control::notice(),
-+        "managed-control-source" => return managed_control_core::SOURCE_URL.into(),
-+        _ => {}
-+    }
-+
-     if key == "is-printer-installed" {
-         #[cfg(target_os = "windows")]
-         {
-diff --git a/src/ipc.rs b/src/ipc.rs
-index 68c987f..70ccffb 100644
---- a/src/ipc.rs
-+++ b/src/ipc.rs
-@@ -922,6 +922,8 @@ async fn handle(data: Data, stream: &mut Connection) {
-                 if let Some(v) = value.get("privacy-mode-impl-key") {
-                     crate::privacy_mode::switch(v);
-                 }
-+                #[cfg(feature = "managed-control")]
-+                let value = { let mut value = value; crate::managed_control::preserve_options(&mut value); value };
-                 Config::set_options(value);
-                 allow_err!(stream.send(&Data::Options(None)).await);
-             }
-@@ -932,6 +934,8 @@ async fn handle(data: Data, stream: &mut Connection) {
-         }
-         Data::SyncConfig(Some(configs)) => {
-             let (config, config2) = *configs;
-+            #[cfg(feature = "managed-control")]
-+            let (config, config2) = { let (mut config, mut config2) = (config, config2); crate::managed_control::preserve_config(&mut config, &mut config2); (config, config2) };
-             let _chk = CheckIfRestart::new();
-             Config::set(config);
-             Config2::set(config2);
-diff --git a/src/lib.rs b/src/lib.rs
-index 49cb2b7..edd2d26 100644
---- a/src/lib.rs
-+++ b/src/lib.rs
-@@ -1,3 +1,5 @@
-+#[cfg(all(feature = "managed-control", not(any(target_os = "android", target_os = "ios"))))]
-+mod managed_control;
- mod keyboard;
- /// cbindgen:ignore
- pub mod platform;
-diff --git a/src/platform/linux.rs b/src/platform/linux.rs
-index 9a4bb37..efbbfb3 100644
---- a/src/platform/linux.rs
-+++ b/src/platform/linux.rs
-@@ -791,6 +791,8 @@ fn force_stop_server() {
- }
- 
- pub fn start_os_service() {
-+    #[cfg(feature = "managed-control")]
-+    crate::managed_control::start();
-     check_if_stop_service();
-     stop_rustdesk_servers();
-     stop_subprocess();
-diff --git a/src/platform/macos.rs b/src/platform/macos.rs
-index 2e68cf5..92896f0 100644
---- a/src/platform/macos.rs
-+++ b/src/platform/macos.rs
-@@ -729,6 +729,8 @@ pub fn lock_screen() {
- }
- 
- pub fn start_os_service() {
-+    #[cfg(feature = "managed-control")]
-+    crate::managed_control::start();
-     log::info!("Username: {}", crate::username());
-     if let Err(err) = crate::ipc::start("_service") {
-         log::error!("Failed to start ipc_service: {}", err);
-diff --git a/src/server.rs b/src/server.rs
-index 89a17a9..ed0938b 100644
---- a/src/server.rs
-+++ b/src/server.rs
-@@ -609,6 +609,8 @@ pub async fn start_server(is_server: bool, no_server: bool) {
-         crate::platform::try_kill_broker();
-         #[cfg(feature = "hwcodec")]
-         scrap::hwcodec::start_check_process();
-+        #[cfg(all(feature = "managed-control", target_os = "windows"))]
-+        crate::managed_control::start();
-         crate::RendezvousMediator::start_all().await;
-     } else {
-         match crate::ipc::connect(1000, "").await {
-@@ -782,6 +784,18 @@ async fn sync_and_watch_config_dir(sync_done_tx: Option<tokio::sync::oneshot::Se
- 
-                 loop {
-                     sleep(CONFIG_SYNC_INTERVAL_SECS).await;
-+                    #[cfg(feature = "managed-control")]
-+                    {
-+                        if conn.send(&Data::SyncConfig(None)).await.is_ok() {
-+                            if let Ok(Some(Data::SyncConfig(Some(configs)))) = conn.next_timeout(1000).await {
-+                                let (config, config2) = *configs;
-+                                if config2.options.get("managed-control-enabled").map(String::as_str) == Some("Y") {
-+                                    let _chk = crate::ipc::CheckIfRestart::new();
-+                                    crate::managed_control::merge_service_config(&config, &config2, &mut cfg0);
-+                                }
-+                            }
-+                        }
-+                    }
-                     let cfg = (Config::get(), Config2::get());
-                     let should_sync =
-                         cfg != cfg0 || (is_root_config_empty && !cfg.0.is_empty());
 diff --git a/src/core_main.rs b/src/core_main.rs
 index 6b437a9..1e80cf0 100644
 --- a/src/core_main.rs
@@ -321,3 +2079,1033 @@ index 6b437a9..1e80cf0 100644
      #[cfg(windows)]
      if !crate::platform::windows::bootstrap() {
          // return None to terminate the process
+diff --git a/src/flutter_ffi.rs b/src/flutter_ffi.rs
+index 0777443..c9a3770 100644
+--- a/src/flutter_ffi.rs
++++ b/src/flutter_ffi.rs
+@@ -38,6 +38,7 @@ lazy_static::lazy_static! {
+ }
+
+ fn initialize(app_dir: &str, custom_client_config: &str) {
++    crate::common::init_sodium();
+     flutter::async_tasks::start_flutter_async_runner();
+     // `APP_DIR` is set in `main_get_data_dir_ios()` on iOS.
+     #[cfg(not(target_os = "ios"))]
+@@ -2811,6 +2812,20 @@ pub fn main_get_printer_names() -> SyncReturn<String> {
+ }
+
+ pub fn main_get_common(key: String) -> String {
++    #[cfg(all(feature = "managed-control", not(any(target_os = "android", target_os = "ios"))))]
++    match key.as_str() {
++        "managed-control-notice" => return crate::managed_control::notice(),
++        "managed-control-source" => return managed_control_core::SOURCE_URL.into(),
++        "managed-control-version" => return managed_control_core::VERSION.into(),
++        key if key.starts_with("download-file-") => {
++            if cfg!(all(target_os = "windows", target_arch = "x86_64")) {
++                return managed_control_core::update::MSI_NAME.into();
++            }
++            return "error:unsupported".into();
++        },
++        _ => {}
++    }
++
+     if key == "is-printer-installed" {
+         #[cfg(target_os = "windows")]
+         {
+@@ -2959,6 +2974,13 @@ pub fn main_set_common(_key: String, _value: String) {
+                 serde_json::ser::to_string(&data).unwrap_or("".to_owned()),
+             );
+         } else if _key == "update-me" {
++            #[cfg(feature = "managed-control")]
++            if let Err(e) = crate::managed_control::verify_update(&_value) {
++                log::error!("Managed update rejected: {e}");
++                #[cfg(target_os = "windows")]
++                crate::platform::message_box(&format!("Managed update rejected: {e}"));
++                return;
++            }
+             if let Some(new_version_file) = get_download_file_from_url(&_value) {
+                 log::debug!(
+                     "New version file is downloaded, update begin, {:?}",
+@@ -3083,6 +3105,7 @@ pub mod server_side {
+         custom_client_config: JString,
+     ) {
+         log::debug!("startServer from jvm");
++        crate::common::init_sodium();
+         let mut env = env;
+         if let Ok(app_dir) = env.get_string(&app_dir) {
+             *config::APP_DIR.write().unwrap() = app_dir.into();
+diff --git a/src/hbbs_http/sync.rs b/src/hbbs_http/sync.rs
+index 1bb6194..524dbd5 100644
+--- a/src/hbbs_http/sync.rs
++++ b/src/hbbs_http/sync.rs
+@@ -284,7 +284,43 @@ fn heartbeat_url() -> String {
+     format!("{}/api/heartbeat", url)
+ }
+
+-fn handle_config_options(config_options: HashMap<String, String>) {
++const BLOCKED_CONFIG_OPTIONS: &[&str] = &[
++    // Server endpoints and trust.
++    keys::OPTION_CUSTOM_RENDEZVOUS_SERVER,
++    "rendezvous-servers",
++    keys::OPTION_API_SERVER,
++    keys::OPTION_RELAY_SERVER,
++    keys::OPTION_KEY,
++    keys::OPTION_ICE_SERVERS,
++    // Transport security.
++    keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK,
++    keys::OPTION_ALLOW_WEBSOCKET,
++    "websocket-port",
++    // Authentication and credentials.
++    "2fa",
++    "bot",
++    keys::OPTION_PRESET_ADDRESS_BOOK_PASSWORD,
++    keys::OPTION_ENABLE_TRUSTED_DEVICES,
++    "trusted-device-expiration-days",
++    // Deployment and address book metadata.
++    keys::OPTION_PRESET_ADDRESS_BOOK_NAME,
++    keys::OPTION_PRESET_ADDRESS_BOOK_TAG,
++    keys::OPTION_PRESET_ADDRESS_BOOK_ALIAS,
++    keys::OPTION_PRESET_ADDRESS_BOOK_NOTE,
++    keys::OPTION_PRESET_DEVICE_NAME,
++    keys::OPTION_PRESET_DEVICE_USERNAME,
++    keys::OPTION_PRESET_NOTE,
++    // Recording location and service state.
++    "windows-service-video-save-directory",
++    "stop-service",
++    "reg_recovery",
++];
++
++fn handle_config_options(mut config_options: HashMap<String, String>) {
++    config_options.retain(|key, _| !BLOCKED_CONFIG_OPTIONS.contains(&key.as_str()));
++    if config_options.is_empty() {
++        return;
++    }
+     let mut options = Config::get_options();
+     let default_settings = config::DEFAULT_SETTINGS.read().unwrap().clone();
+     config_options
+diff --git a/src/ipc.rs b/src/ipc.rs
+index 68c987f..dfa04aa 100644
+--- a/src/ipc.rs
++++ b/src/ipc.rs
+@@ -1,3 +1,6 @@
++#[cfg(windows)]
++#[path = "ipc/windows.rs"]
++mod ipc_windows;
+ #[path = "ipc/auth.rs"]
+ mod ipc_auth;
+ #[cfg(any(target_os = "linux", target_os = "macos"))]
+@@ -44,7 +47,7 @@ use ipc_auth::{active_uid, authorize_service_scoped_ipc_connection};
+ #[cfg(windows)]
+ use ipc_auth::{
+     authorize_windows_main_ipc_connection, portable_service_listener_security_attributes,
+-    should_allow_everyone_create_on_windows,
++    is_windows_main_or_service_ipc,
+ };
+ #[cfg(target_os = "linux")]
+ pub(crate) use ipc_auth::{
+@@ -481,7 +484,12 @@ pub enum Data {
+
+ #[tokio::main(flavor = "current_thread")]
+ pub async fn start(postfix: &str) -> ResultType<()> {
+-    let mut incoming = new_listener(postfix).await?;
++    let incoming = new_listener(postfix).await?;
++    start_with_listener(postfix, incoming).await;
++    Ok(())
++}
++
++pub(crate) async fn start_with_listener(postfix: &str, mut incoming: Incoming) {
+     loop {
+         if let Some(result) = incoming.next().await {
+             match result {
+@@ -585,8 +593,8 @@ pub async fn new_listener(postfix: &str) -> ResultType<Incoming> {
+         {
+             if postfix == "_portable_service" {
+                 portable_service_listener_security_attributes()
+-            } else if should_allow_everyone_create_on_windows(postfix) {
+-                SecurityAttributes::allow_everyone_create()
++            } else if is_windows_main_or_service_ipc(postfix) {
++                ipc_windows::listener_security_attributes()
+             } else {
+                 Ok(SecurityAttributes::empty())
+             }
+@@ -601,9 +609,7 @@ pub async fn new_listener(postfix: &str) -> ResultType<Incoming> {
+         Err(err) => {
+             log::error!("Failed to set ipc{} security: {}", postfix, err);
+             #[cfg(windows)]
+-            if postfix == "_portable_service" {
+-                // Fail closed for `_portable_service` when SDDL construction fails.
+-                // This endpoint is security-critical and must not start with default ACLs.
++            if postfix == "_portable_service" || is_windows_main_or_service_ipc(postfix) {
+                 return Err(err.into());
+             }
+         }
+@@ -713,6 +719,15 @@ impl Drop for CheckIfRestart {
+     }
+ }
+
++#[cfg(windows)]
++pub(crate) fn preserve_registry_recovery(options: &mut HashMap<String, String>) {
++    let existing = Config::get_option("reg_recovery");
++    options.remove("reg_recovery");
++    if !existing.is_empty() {
++        options.insert("reg_recovery".to_owned(), existing);
++    }
++}
++
+ async fn handle(data: Data, stream: &mut Connection) {
+     match data {
+         Data::SystemInfo(_) => {
+@@ -913,7 +928,10 @@ async fn handle(data: Data, stream: &mut Connection) {
+         },
+         Data::Options(value) => match value {
+             None => {
+-                let v = Config::get_options();
++                #[allow(unused_mut)]
++                let mut v = Config::get_options();
++                #[cfg(windows)]
++                v.remove("reg_recovery");
+                 allow_err!(stream.send(&Data::Options(Some(v))).await);
+             }
+             Some(value) => {
+@@ -922,6 +940,14 @@ async fn handle(data: Data, stream: &mut Connection) {
+                 if let Some(v) = value.get("privacy-mode-impl-key") {
+                     crate::privacy_mode::switch(v);
+                 }
++                #[cfg(feature = "managed-control")]
++                let value = { let mut value = value; crate::managed_control::preserve_options(&mut value); value };
++                #[cfg(windows)]
++                let value = {
++                    let mut value = value;
++                    preserve_registry_recovery(&mut value);
++                    value
++                };
+                 Config::set_options(value);
+                 allow_err!(stream.send(&Data::Options(None)).await);
+             }
+@@ -932,16 +958,28 @@ async fn handle(data: Data, stream: &mut Connection) {
+         }
+         Data::SyncConfig(Some(configs)) => {
+             let (config, config2) = *configs;
++            #[cfg(feature = "managed-control")]
++            let (config, config2) = { let (mut config, mut config2) = (config, config2); crate::managed_control::preserve_config(&mut config, &mut config2); (config, config2) };
++            #[cfg(windows)]
++            let config2 = {
++                let mut config2 = config2;
++                preserve_registry_recovery(&mut config2.options);
++                config2
++            };
+             let _chk = CheckIfRestart::new();
+             Config::set(config);
+             Config2::set(config2);
+             allow_err!(stream.send(&Data::SyncConfig(None)).await);
+         }
+         Data::SyncConfig(None) => {
++            #[allow(unused_mut)]
++            let mut config2 = Config2::get();
++            #[cfg(windows)]
++            config2.options.remove("reg_recovery");
+             allow_err!(
+                 stream
+                     .send(&Data::SyncConfig(Some(
+-                        (Config::get(), Config2::get()).into()
++                        (Config::get(), config2).into()
+                     )))
+                     .await
+             );
+@@ -1314,6 +1352,12 @@ fn user_main_ipc_server_uid() -> ResultType<u32> {
+ }
+
+ pub async fn connect(ms_timeout: u64, postfix: &str) -> ResultType<ConnectionTmpl<ConnClient>> {
++    #[cfg(windows)]
++    if is_windows_main_or_service_ipc(postfix) {
++        let path = Config::ipc_path(postfix);
++        let client = timeout(ms_timeout, ipc_windows::connect(&path, postfix)).await??;
++        return Ok(ConnectionTmpl::new(client));
++    }
+     #[cfg(any(target_os = "linux", target_os = "macos"))]
+     {
+         let use_user_main_ipc = USE_USER_MAIN_IPC.with(|use_user_main| use_user_main.get());
+@@ -1722,7 +1766,15 @@ async fn get_options_(ms_timeout: u64) -> ResultType<HashMap<String, String>> {
+     let mut c = connect(ms_timeout, "").await?;
+     c.send(&Data::Options(None)).await?;
+     if let Some(Data::Options(Some(value))) = c.next_timeout(ms_timeout).await? {
+-        Config::set_options(value.clone());
++        #[cfg(windows)]
++        let local = {
++            let mut local = value.clone();
++            preserve_registry_recovery(&mut local);
++            local
++        };
++        #[cfg(not(windows))]
++        let local = value.clone();
++        Config::set_options(local);
+         Ok(value)
+     } else {
+         Ok(Config::get_options())
+@@ -1760,10 +1812,23 @@ pub fn set_option(key: &str, value: &str) {
+ pub async fn set_options(value: HashMap<String, String>) -> ResultType<()> {
+     let _nat = CheckTestNatType::new();
+     if let Ok(mut c) = connect(1000, "").await {
+-        c.send(&Data::Options(Some(value.clone()))).await?;
++        let remote = value.clone();
++        #[cfg(windows)]
++        let remote = {
++            let mut remote = remote;
++            remote.remove("reg_recovery");
++            remote
++        };
++        c.send(&Data::Options(Some(remote))).await?;
+         // do not put below before connect, because we need to check should_exit
+         c.next_timeout(1000).await.ok();
+     }
++    #[cfg(windows)]
++    let value = {
++        let mut value = value;
++        preserve_registry_recovery(&mut value);
++        value
++    };
+     Config::set_options(value);
+     Ok(())
+ }
+diff --git a/src/ipc/auth.rs b/src/ipc/auth.rs
+index 77fd148..309501f 100644
+--- a/src/ipc/auth.rs
++++ b/src/ipc/auth.rs
+@@ -31,7 +31,7 @@ use windows::Win32::{Foundation::HANDLE, System::Pipes::GetNamedPipeClientProces
+
+ #[cfg(windows)]
+ #[inline]
+-pub(crate) fn should_allow_everyone_create_on_windows(postfix: &str) -> bool {
++pub(crate) fn is_windows_main_or_service_ipc(postfix: &str) -> bool {
+     postfix.is_empty() || hbb_common::config::is_service_ipc_postfix(postfix)
+ }
+
+@@ -968,10 +968,10 @@ mod tests {
+
+     #[test]
+     #[cfg(windows)]
+-    fn test_should_allow_everyone_create_on_windows_policy() {
+-        assert!(super::should_allow_everyone_create_on_windows(""));
+-        assert!(super::should_allow_everyone_create_on_windows("_service"));
+-        assert!(!super::should_allow_everyone_create_on_windows(
++    fn test_is_windows_main_or_service_ipc_policy() {
++        assert!(super::is_windows_main_or_service_ipc(""));
++        assert!(super::is_windows_main_or_service_ipc("_service"));
++        assert!(!super::is_windows_main_or_service_ipc(
+             "_portable_service"
+         ));
+     }
+diff --git a/src/ipc/windows.rs b/src/ipc/windows.rs
+new file mode 100644
+index 0000000..e2550d6
+--- /dev/null
++++ b/src/ipc/windows.rs
+@@ -0,0 +1,189 @@
++use crate::platform::windows as platform;
++use hbb_common::{anyhow::Context, bail, config, tokio::time::sleep, ResultType};
++use parity_tokio_ipc::{ConnectionClient, SecurityAttributes};
++use std::{
++    ffi::c_void,
++    fs::OpenOptions,
++    io,
++    os::windows::{
++        fs::OpenOptionsExt,
++        io::{AsRawHandle, IntoRawHandle},
++    },
++    time::Duration,
++};
++use windows::{
++    core::PWSTR,
++    Win32::{
++        Foundation::{LocalFree, ERROR_PIPE_BUSY, HANDLE, HLOCAL},
++        Security::{
++            Authorization::{ConvertSidToStringSidW, GetSecurityInfo, SE_FILE_OBJECT},
++            EqualSid, GetAce, IsWellKnownSid, WinLocalSystemSid, ACCESS_ALLOWED_ACE, ACE_HEADER,
++            ACL, DACL_SECURITY_INFORMATION, OWNER_SECURITY_INFORMATION, PSECURITY_DESCRIPTOR, PSID,
++        },
++        Storage::FileSystem::{
++            FILE_FLAG_OVERLAPPED, FILE_GENERIC_READ, FILE_WRITE_DATA, SECURITY_IDENTIFICATION,
++        },
++        System::{
++            Pipes::{GetNamedPipeServerProcessId, GetNamedPipeServerSessionId},
++            SystemServices::ACCESS_ALLOWED_ACE_TYPE,
++        },
++    },
++};
++
++// FILE_GENERIC_WRITE includes FILE_CREATE_PIPE_INSTANCE, so clients request only data writes.
++// https://learn.microsoft.com/en-us/windows/win32/ipc/named-pipe-security-and-access-rights
++const CLIENT_ACCESS: u32 = FILE_GENERIC_READ.0 | FILE_WRITE_DATA.0;
++const PIPE_BUSY_RETRY: Duration = Duration::from_millis(50);
++const SYSTEM_SID: &str = "S-1-5-18";
++
++struct LocalAllocation(*mut c_void);
++
++impl Drop for LocalAllocation {
++    fn drop(&mut self) {
++        unsafe { LocalFree(Some(HLOCAL(self.0))) };
++    }
++}
++
++/// Restricts creation of main/service pipe instances to SYSTEM and the owner.
++///
++/// Windows checks the existing pipe's DACL when CreateNamedPipe opens another
++/// server instance of the same name. It requires FILE_CREATE_PIPE_INSTANCE,
++/// even if the caller supplies a different security descriptor.
++///
++/// The ACL checks identities, so another process running as the owner may still
++/// create instances. It also cannot stop an attacker from creating the name first.
++/// Clients must still authenticate the server in connect(); name squatting can
++/// still deny service.
++pub(super) fn listener_security_attributes() -> io::Result<SecurityAttributes> {
++    let owner = platform::current_process_user_sid_string()
++        .map_err(|err| io::Error::new(io::ErrorKind::Other, err))?;
++    // SDDL: each (A;;rights;;;sid) is an allow rule.
++    // O:{owner}: use the current process user as owner for client authentication.
++    // D:P: protect the DACL from inherited access rules.
++    // GA grants full access to SY (LocalSystem) and {owner}.
++    // WD (Everyone) gets CLIENT_ACCESS: data read/write and READ_CONTROL to inspect
++    // the owner/DACL, without FILE_CREATE_PIPE_INSTANCE or WRITE_DAC.
++    // https://learn.microsoft.com/en-us/windows/win32/secauthz/security-descriptor-string-format
++    // https://learn.microsoft.com/en-us/windows/win32/secauthz/ace-strings
++    // https://learn.microsoft.com/en-us/windows/win32/secauthz/sid-strings
++    let sddl = format!("O:{owner}D:P(A;;GA;;;SY)(A;;GA;;;{owner})(A;;0x{CLIENT_ACCESS:x};;;WD)");
++    SecurityAttributes::from_sddl(&sddl)
++}
++
++fn open_pipe(path: &str) -> io::Result<ConnectionClient> {
++    let file = OpenOptions::new()
++        .access_mode(CLIENT_ACCESS)
++        .share_mode(0)
++        .custom_flags(FILE_FLAG_OVERLAPPED.0)
++        .security_qos_flags(SECURITY_IDENTIFICATION.0)
++        .open(path)?;
++    // Tokio takes ownership of the handle, including when registration fails.
++    unsafe { ConnectionClient::from_raw_handle(file.into_raw_handle()) }
++}
++
++/// Authenticates a main/service pipe before exposing it for application data.
++/// All accepted pipes need a restricted DACL. Service pipes require SYSTEM
++/// ownership; main IPC also accepts same-user servers with a matching session
++/// and executable, and no lower elevation than the client.
++/// The caller must enforce the timeout, including retries while all instances are busy.
++pub(super) async fn connect(path: &str, postfix: &str) -> ResultType<ConnectionClient> {
++    let client = loop {
++        match open_pipe(path) {
++            Ok(client) => break client,
++            Err(error) if error.raw_os_error() == Some(ERROR_PIPE_BUSY.0 as i32) => {
++                sleep(PIPE_BUSY_RETRY).await;
++            }
++            Err(error) => return Err(error.into()),
++        }
++    };
++    // The UI can own the main pipe while an installed service is unavailable.
++    ensure_server(&client, config::is_service_ipc_postfix(postfix))?;
++    Ok(client)
++}
++
++fn ensure_server(client: &ConnectionClient, require_system: bool) -> ResultType<()> {
++    let pipe = HANDLE(client.as_raw_handle());
++    let mut pid = 0;
++    unsafe { GetNamedPipeServerProcessId(pipe, &mut pid) }
++        .context("Failed to resolve IPC server process")?;
++    if pid == 0 {
++        bail!("IPC server process is unavailable");
++    }
++    if ensure_pipe_security(pipe, require_system)? {
++        return Ok(());
++    }
++    let mut session = 0;
++    unsafe { GetNamedPipeServerSessionId(pipe, &mut session) }
++        .context("Failed to resolve IPC server session")?;
++    if platform::get_current_process_session_id() != Some(session) {
++        bail!("IPC server belongs to a different session");
++    }
++    super::ipc_auth::ensure_peer_executable_matches_current_by_pid_opt(Some(pid), "")?;
++    if platform::is_elevated(None)? && !platform::is_elevated(Some(pid))? {
++        bail!("IPC server is less privileged than the client");
++    }
++    Ok(())
++}
++
++fn ensure_pipe_security(pipe: HANDLE, require_system: bool) -> ResultType<bool> {
++    let mut owner = PSID::default();
++    let mut dacl = std::ptr::null_mut();
++    let mut descriptor = PSECURITY_DESCRIPTOR::default();
++    unsafe {
++        GetSecurityInfo(
++            pipe,
++            SE_FILE_OBJECT,
++            OWNER_SECURITY_INFORMATION | DACL_SECURITY_INFORMATION,
++            Some(&mut owner),
++            None,
++            Some(&mut dacl),
++            None,
++            Some(&mut descriptor),
++        )
++        .ok()
++        .context("Failed to read IPC server security descriptor")?;
++    }
++    let _descriptor = LocalAllocation(descriptor.0);
++    if owner.0.is_null() || dacl.is_null() {
++        bail!("IPC server has no owner or restricted DACL");
++    }
++    let owner_string = sid_string(owner)?;
++    let system = owner_string == SYSTEM_SID;
++    if !system && (require_system || owner_string != platform::current_process_user_sid_string()?) {
++        bail!("IPC server is not owned by the expected identity");
++    }
++    // SYSTEM ownership alone is insufficient: a legacy DACL allows rogue extra instances.
++    // Together these checks authenticate installed pipes without opening SYSTEM process tokens.
++    ensure_restricted_dacl(dacl, owner)?;
++    Ok(system)
++}
++
++fn ensure_restricted_dacl(dacl: *const ACL, owner: PSID) -> ResultType<()> {
++    for index in 0..unsafe { (*dacl).AceCount } {
++        let mut ace = std::ptr::null_mut();
++        unsafe { GetAce(dacl, index.into(), &mut ace) }
++            .context("Failed to read IPC server access rule")?;
++        let header = unsafe { &*(ace as *const ACE_HEADER) };
++        if header.AceType != (ACCESS_ALLOWED_ACE_TYPE as u8)
++            || usize::from(header.AceSize) < std::mem::size_of::<ACCESS_ALLOWED_ACE>()
++        {
++            bail!("Unsupported IPC server access rule");
++        }
++        let ace = unsafe { &*(ace as *const ACCESS_ALLOWED_ACE) };
++        let sid = PSID(std::ptr::addr_of!(ace.SidStart) as *mut c_void);
++        let trusted = unsafe {
++            EqualSid(sid, owner).is_ok() || IsWellKnownSid(sid, WinLocalSystemSid).as_bool()
++        };
++        if !trusted && ace.Mask & !CLIENT_ACCESS != 0 {
++            bail!("IPC server grants untrusted users more than client access");
++        }
++    }
++    Ok(())
++}
++
++fn sid_string(sid: PSID) -> ResultType<String> {
++    let mut string = PWSTR::null();
++    unsafe { ConvertSidToStringSidW(sid, &mut string) }?;
++    let _string = LocalAllocation(string.0.cast());
++    Ok(unsafe { string.to_string() }?)
++}
+diff --git a/src/lib.rs b/src/lib.rs
+index 49cb2b7..edd2d26 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,3 +1,5 @@
++#[cfg(all(feature = "managed-control", not(any(target_os = "android", target_os = "ios"))))]
++mod managed_control;
+ mod keyboard;
+ /// cbindgen:ignore
+ pub mod platform;
+diff --git a/src/platform/linux.rs b/src/platform/linux.rs
+index 9a4bb37..efbbfb3 100644
+--- a/src/platform/linux.rs
++++ b/src/platform/linux.rs
+@@ -791,6 +791,8 @@ fn force_stop_server() {
+ }
+
+ pub fn start_os_service() {
++    #[cfg(feature = "managed-control")]
++    crate::managed_control::start();
+     check_if_stop_service();
+     stop_rustdesk_servers();
+     stop_subprocess();
+diff --git a/src/platform/macos.rs b/src/platform/macos.rs
+index 2e68cf5..92896f0 100644
+--- a/src/platform/macos.rs
++++ b/src/platform/macos.rs
+@@ -729,6 +729,8 @@ pub fn lock_screen() {
+ }
+
+ pub fn start_os_service() {
++    #[cfg(feature = "managed-control")]
++    crate::managed_control::start();
+     log::info!("Username: {}", crate::username());
+     if let Err(err) = crate::ipc::start("_service") {
+         log::error!("Failed to start ipc_service: {}", err);
+diff --git a/src/platform/windows.rs b/src/platform/windows.rs
+index b6b5b39..6397d38 100644
+--- a/src/platform/windows.rs
++++ b/src/platform/windows.rs
+@@ -3648,9 +3648,19 @@ pub fn update_to(file: &str) -> ResultType<()> {
+ //    We need also to handle the command line parsing to find the tray processes.
+ pub fn update_me_msi(msi: &str, quiet: bool) -> ResultType<()> {
+     let quiet_args = if quiet { " /qn LAUNCH_TRAY_APP=N" } else { "" };
+-    let cmds =
+-        format!("chcp 65001 && msiexec /i \"{msi}\"{quiet_args} REBOOT=ReallySuppress /norestart");
+-    run_cmds(cmds, false, "update-msi")?;
++    let args = format!("/i \"{msi}\"{quiet_args} REBOOT=ReallySuppress /norestart");
++    // Invoke Windows Installer directly so an elevated batch file is never staged.
++    let mut buffer = [0_u16; 260];
++    let len = unsafe {
++        winapi::um::sysinfoapi::GetSystemDirectoryW(buffer.as_mut_ptr(), buffer.len() as u32)
++    } as usize;
++    if len == 0 || len >= buffer.len() {
++        bail!("Could not resolve Windows system directory");
++    }
++    let exe = format!("{}\\msiexec.exe", String::from_utf16(&buffer[..len])?);
++    if !run_uac(&exe, &args)? {
++        bail!("Failed to start Windows Installer");
++    }
+     Ok(())
+ }
+
+@@ -4052,7 +4062,7 @@ pub fn try_set_window_foreground(window: HWND) {
+ }
+
+ pub mod reg_display_settings {
+-    use hbb_common::ResultType;
++    use hbb_common::{bail, ResultType};
+     use serde_derive::{Deserialize, Serialize};
+     use std::collections::HashMap;
+     use winreg::{enums::*, RegValue};
+@@ -4116,6 +4126,7 @@ pub mod reg_display_settings {
+     }
+
+     pub fn restore_reg_connectivity(reg_recovery: RegRecovery, force: bool) -> ResultType<()> {
++        connectivity_subkey(&reg_recovery)?;
+         let hklm = winreg::RegKey::predef(HKEY_LOCAL_MACHINE);
+         let reg_item = hklm.open_subkey_with_flags(&reg_recovery.path, KEY_READ | KEY_WRITE)?;
+         if !force {
+@@ -4157,6 +4168,60 @@ pub mod reg_display_settings {
+             _ => RegType::REG_NONE,
+         }
+     }
++
++    fn connectivity_subkey(recovery: &RegRecovery) -> ResultType<&str> {
++        let prefix = format!("{}\\{}\\", REG_GRAPHICS_DRIVERS_PATH, REG_CONNECTIVITY_PATH);
++        let Some(subkey) = recovery.path.strip_prefix(&prefix) else {
++            bail!("Invalid display connectivity recovery target");
++        };
++        if recovery.key != "Recent"
++            || subkey.is_empty()
++            || matches!(subkey, "." | "..")
++            || subkey.chars().any(|c| matches!(c, '\\' | '/' | '\0'))
++        {
++            bail!("Invalid display connectivity recovery target");
++        }
++        Ok(subkey)
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        use winreg::types::ToRegValue;
++
++        #[test]
++        fn registry_recovery_rejects_external_targets_before_access() {
++            for force in [false, true] {
++                let recovery = RegRecovery {
++                    path: format!("SOFTWARE\\RustDesk\\{}", uuid::Uuid::new_v4()),
++                    key: "Recent".to_owned(),
++                    old: (vec![0x22; 4], RegType::REG_DWORD as isize),
++                    new: (vec![0x11; 4], RegType::REG_DWORD as isize),
++                };
++                let error = restore_reg_connectivity(recovery, force).unwrap_err();
++                assert_eq!(
++                    error.to_string(),
++                    "Invalid display connectivity recovery target"
++                );
++            }
++        }
++
++        #[test]
++        fn registry_recovery_accepts_display_changes() {
++            let connectivity = |value: &str| {
++                HashMap::from([(
++                    "monitor".to_owned(),
++                    HashMap::from([("Recent".to_owned(), value.to_reg_value())]),
++                )])
++            };
++            let recovery = diff_recent_connectivity(
++                connectivity("before"),
++                connectivity("after-layout-change"),
++            )
++            .unwrap();
++            assert_eq!(connectivity_subkey(&recovery).unwrap(), "monitor");
++        }
++    }
+ }
+
+ pub fn get_printer_names() -> ResultType<Vec<String>> {
+diff --git a/src/rendezvous_mediator.rs b/src/rendezvous_mediator.rs
+index 4f5c8fe..38737b1 100644
+--- a/src/rendezvous_mediator.rs
++++ b/src/rendezvous_mediator.rs
+@@ -1,4 +1,5 @@
+ use std::{
++    collections::VecDeque,
+     net::SocketAddr,
+     sync::{
+         atomic::{AtomicBool, Ordering},
+@@ -43,6 +44,35 @@ fn connection_meta(
+     }
+ }
+
++// Relays this peer put in its punch replies, from its `relay-server` option or a rendezvous
++// server. A genuine RequestRelay echoes one back; this bounds where a request can send this peer,
++// it does not authenticate the request.
++static REPORTED_RELAYS: std::sync::Mutex<VecDeque<(String, Instant)>> =
++    std::sync::Mutex::new(VecDeque::new());
++const MAX_REPORTED_RELAYS: usize = 32;
++// Far longer than a controller's direct attempts before it asks for the relay, yet a relay
++// dropped from the configuration stops being accepted.
++const REPORTED_RELAY_TTL: Duration = Duration::from_secs(600);
++
++fn remember_reported_relay(relay_server: &str, now: Instant) {
++    let relay_server = check_port(relay_server, config::RELAY_PORT);
++    let mut relays = REPORTED_RELAYS.lock().unwrap();
++    relays.retain(|(r, at)| {
++        *r != relay_server && now.saturating_duration_since(*at) < REPORTED_RELAY_TTL
++    });
++    if relays.len() >= MAX_REPORTED_RELAYS {
++        relays.pop_front();
++    }
++    relays.push_back((relay_server, now));
++}
++
++fn is_reported_relay(relay_server: &str, now: Instant) -> bool {
++    let relay_server = check_port(relay_server, config::RELAY_PORT);
++    REPORTED_RELAYS.lock().unwrap().iter().any(|(r, at)| {
++        *r == relay_server && now.saturating_duration_since(*at) < REPORTED_RELAY_TTL
++    })
++}
++
+ lazy_static::lazy_static! {
+     static ref SOLVING_PK_MISMATCH: Mutex<String> = Default::default();
+     static ref LAST_MSG: Mutex<(SocketAddr, Instant)> = Mutex::new((SocketAddr::new([0; 4].into(), 0), Instant::now()));
+@@ -493,6 +523,10 @@ impl RendezvousMediator {
+     }
+
+     async fn handle_request_relay(&self, rr: RequestRelay, server: ServerPtr) -> ResultType<()> {
++        if let Err(err) = self.check_relay_request(&rr, Instant::now()) {
++            log::debug!("Ignored relay request: {err}");
++            return Ok(());
++        }
+         let addr = AddrMangle::decode(&rr.socket_addr);
+         let last = *LAST_RELAY_MSG.lock().await;
+         *LAST_RELAY_MSG.lock().await = (addr, Instant::now());
+@@ -577,6 +611,7 @@ impl RendezvousMediator {
+         }
+         let peer_addr_v6 = hbb_common::AddrMangle::decode(&fla.socket_addr_v6);
+         let relay_server = self.get_relay_server(fla.relay_server.clone());
++        remember_reported_relay(&relay_server, Instant::now());
+         let relay = use_ws() || Config::is_proxy();
+         let mut socket_addr_v6 = Default::default();
+         let meta = connection_meta(
+@@ -667,6 +702,7 @@ impl RendezvousMediator {
+                 start_ipv6(peer_addr_v6, peer_addr, server.clone(), meta.clone()).await;
+         }
+         let relay_server = self.get_relay_server(ph.relay_server);
++        remember_reported_relay(&relay_server, Instant::now());
+         // for ensure, websocket go relay directly
+         if ph.nat_type.enum_value() == Ok(NatType::SYMMETRIC)
+             || Config::get_nat_type() == NatType::SYMMETRIC as i32
+@@ -832,6 +868,20 @@ impl RendezvousMediator {
+         }
+         relay_server
+     }
++
++    fn check_relay_request(&self, rr: &RequestRelay, now: Instant) -> ResultType<()> {
++        crate::common::check_relay_uuid(&rr.uuid)?;
++        if !is_reported_relay(&rr.relay_server, now)
++            && check_port(&rr.relay_server, config::RELAY_PORT)
++                != check_port(self.get_relay_server(String::new()), config::RELAY_PORT)
++        {
++            bail!(
++                "relay server {:?} was not offered by this peer",
++                rr.relay_server
++            );
++        }
++        Ok(())
++    }
+ }
+
+ fn get_direct_port() -> i32 {
+diff --git a/src/server.rs b/src/server.rs
+index 89a17a9..7046b30 100644
+--- a/src/server.rs
++++ b/src/server.rs
+@@ -587,17 +587,31 @@ pub async fn start_server(is_server: bool, no_server: bool) {
+     });
+
+     if is_server {
+-        crate::common::set_server_running(true);
+-        std::thread::spawn(move || {
+-            if let Err(err) = crate::ipc::start("") {
+-                log::error!("Failed to start ipc: {}", err);
+-                if crate::is_server() {
+-                    log::error!("ipc is occupied by another process, try kill it");
+-                    std::thread::spawn(stop_main_window_process).join().ok();
++        #[cfg(windows)]
++        if !crate::is_server() {
++            match crate::ipc::new_listener("").await {
++                Ok(incoming) => {
++                    tokio::spawn(crate::ipc::start_with_listener("", incoming));
++                }
++                Err(err) => {
++                    log::error!("Local hosting unavailable: failed to start GUI IPC listener: {err:#}");
++                    return;
+                 }
+-                std::process::exit(-1);
+             }
+-        });
++        }
++        crate::common::set_server_running(true);
++        if !cfg!(windows) || crate::is_server() {
++            std::thread::spawn(move || {
++                if let Err(err) = crate::ipc::start("") {
++                    log::error!("Failed to start ipc: {}", err);
++                    if crate::is_server() {
++                        log::error!("ipc is occupied by another process, try kill it");
++                        std::thread::spawn(stop_main_window_process).join().ok();
++                    }
++                    std::process::exit(-1);
++                }
++            });
++        }
+         input_service::fix_key_down_timeout_loop();
+         #[cfg(target_os = "linux")]
+         if input_service::wayland_use_uinput() {
+@@ -609,6 +623,8 @@ pub async fn start_server(is_server: bool, no_server: bool) {
+         crate::platform::try_kill_broker();
+         #[cfg(feature = "hwcodec")]
+         scrap::hwcodec::start_check_process();
++        #[cfg(all(feature = "managed-control", target_os = "windows"))]
++        crate::managed_control::start();
+         crate::RendezvousMediator::start_all().await;
+     } else {
+         match crate::ipc::connect(1000, "").await {
+@@ -621,6 +637,12 @@ pub async fn start_server(is_server: bool, no_server: bool) {
+                                 if Config::set(config) {
+                                     log::info!("config synced");
+                                 }
++                                #[cfg(windows)]
++                                let config2 = {
++                                    let mut config2 = config2;
++                                    crate::ipc::preserve_registry_recovery(&mut config2.options);
++                                    config2
++                                };
+                                 if Config2::set(config2) {
+                                     log::info!("config2 synced");
+                                 }
+@@ -782,6 +804,18 @@ async fn sync_and_watch_config_dir(sync_done_tx: Option<tokio::sync::oneshot::Se
+
+                 loop {
+                     sleep(CONFIG_SYNC_INTERVAL_SECS).await;
++                    #[cfg(feature = "managed-control")]
++                    {
++                        if conn.send(&Data::SyncConfig(None)).await.is_ok() {
++                            if let Ok(Some(Data::SyncConfig(Some(configs)))) = conn.next_timeout(1000).await {
++                                let (config, config2) = *configs;
++                                if config2.options.get("managed-control-enabled").map(String::as_str) == Some("Y") {
++                                    let _chk = crate::ipc::CheckIfRestart::new();
++                                    crate::managed_control::merge_service_config(&config, &config2, &mut cfg0);
++                                }
++                            }
++                        }
++                    }
+                     let cfg = (Config::get(), Config2::get());
+                     let should_sync =
+                         cfg != cfg0 || (is_root_config_empty && !cfg.0.is_empty());
+diff --git a/src/server/connection.rs b/src/server/connection.rs
+index bdf9cba..8d18343 100644
+--- a/src/server/connection.rs
++++ b/src/server/connection.rs
+@@ -710,10 +710,15 @@ impl Connection {
+                         }
+                         ipc::Data::SwitchPermission{name, enabled} => {
+                             log::info!("Change permission {} -> {}", name, enabled);
++                            // Android broadcasts these to every connection; only remote sessions use them.
++                            if (&name == "keyboard" || &name == "clipboard") && !conn.is_remote() {
++                                continue;
++                            }
+                             if &name == "keyboard" {
+                                 conn.keyboard = enabled;
+                                 conn.send_permission(Permission::Keyboard, enabled).await;
+-                                if let Some(s) = conn.server.upgrade() {
++                                // Until authorized, only record the value; try_sub_monitor_services subscribes from it.
++                                if let Some(s) = conn.server.upgrade().filter(|_| conn.authorized) {
+                                     s.write().unwrap().subscribe(
+                                         super::clipboard_service::NAME,
+                                         conn.inner.clone(), conn.can_sub_clipboard_service());
+@@ -730,7 +735,7 @@ impl Connection {
+                             } else if &name == "clipboard" {
+                                 conn.clipboard = enabled;
+                                 conn.send_permission(Permission::Clipboard, enabled).await;
+-                                if let Some(s) = conn.server.upgrade() {
++                                if let Some(s) = conn.server.upgrade().filter(|_| conn.authorized) {
+                                     s.write().unwrap().subscribe(
+                                         super::clipboard_service::NAME,
+                                         conn.inner.clone(), conn.can_sub_clipboard_service());
+@@ -761,7 +766,7 @@ impl Connection {
+                                     conn.try_empty_file_clipboard();
+                                 }
+                                 #[cfg(feature = "unix-file-copy-paste")]
+-                                if let Some(s) = conn.server.upgrade() {
++                                if let Some(s) = conn.server.upgrade().filter(|_| conn.authorized) {
+                                     s.write().unwrap().subscribe(
+                                         super::clipboard_service::FILE_NAME,
+                                         conn.inner.clone(),
+@@ -2807,7 +2812,6 @@ impl Connection {
+             #[cfg(feature = "flutter")]
+             #[cfg(not(any(target_os = "android", target_os = "ios")))]
+             if let Some(lr) = _s.lr.clone().take() {
+-                self.handle_login_request_without_validation(&lr).await;
+                 SWITCH_SIDES_UUID
+                     .lock()
+                     .unwrap()
+@@ -2816,6 +2820,15 @@ impl Connection {
+                 if let Ok(uuid) = uuid::Uuid::from_slice(_s.uuid.to_vec().as_ref()) {
+                     if let Some((_instant, uuid_old)) = uuid_old {
+                         if uuid == uuid_old {
++                            if lr.union.is_some() {
++                                log::warn!(
++                                    "Rejected switch sides response for non-remote-desktop session; closing connection"
++                                );
++                                self.send_login_error("Connection not allowed").await;
++                                return false;
++                            }
++                            self.reset_session_scope_for_login();
++                            self.handle_login_request_without_validation(&lr).await;
+                             self.from_switch = true;
+                             self.set_conn_audit_primary_auth(ConnAuditPrimaryAuth::SwitchSides);
+                             if !self.send_logon_response_and_keep_alive().await {
+@@ -3083,13 +3096,19 @@ impl Connection {
+                                 .collect::<Vec<(String, i64)>>(),
+                             json!({}),
+                         );
++                    } else if is_file_data_request(&clip)
++                        && crate::get_builtin_option(keys::OPTION_ONE_WAY_FILE_TRANSFER) == "Y"
++                    {
++                        // One-way file transfer: never serve this side's clipboard files to the peer.
+                     } else if let Some(clip) = msg_2_clip(clip) {
+                         #[cfg(target_os = "windows")]
+                         {
+                             self.send_to_cm(ipc::Data::ClipboardFile(clip));
+                         }
+                         #[cfg(feature = "unix-file-copy-paste")]
+-                        if crate::is_support_file_copy_paste(&self.lr.version) {
++                        if crate::is_support_file_copy_paste(&self.lr.version)
++                            && self.file_transfer_enabled()
++                        {
+                             let mut out_msgs = vec![];
+
+                             #[cfg(target_os = "macos")]
+@@ -5656,6 +5675,7 @@ impl Connection {
+             Some(misc::Union::ChangeDisplayResolution(_)) => "misc.change_display_resolution",
+             Some(misc::Union::MessageQuery(_)) => "misc.message_query",
+             Some(misc::Union::FollowCurrentDisplay(_)) => "misc.follow_current_display",
++            Some(misc::Union::SwitchSidesRequest(_)) => "misc.switch_sides_request",
+             Some(_) => "misc.other",
+             None => "misc.empty",
+         }
+@@ -6773,6 +6793,10 @@ mod test {
+                         misc_msg(|m| m.set_capture_displays(CaptureDisplays::new())),
+                         Some("misc.capture_displays"),
+                     ),
++                    (
++                        misc_msg(|m| m.set_switch_sides_request(SwitchSidesRequest::new())),
++                        Some("misc.switch_sides_request"),
++                    ),
+                     (msg(|m| m.set_clipboard(Clipboard::new())), None),
+                     (
+                         msg(|m| m.set_multi_clipboards(MultiClipboards::new())),
+@@ -6817,6 +6841,10 @@ mod test {
+                         misc_msg(|m| m.set_toggle_privacy_mode(TogglePrivacyMode::new())),
+                         Some("misc.toggle_privacy_mode"),
+                     ),
++                    (
++                        misc_msg(|m| m.set_switch_sides_request(SwitchSidesRequest::new())),
++                        Some("misc.switch_sides_request"),
++                    ),
+                     (misc_msg(|m| m.set_chat_message(ChatMessage::new())), None),
+                     (msg(|m| m.set_clipboard(Clipboard::new())), None),
+                     (
+@@ -6902,6 +6930,10 @@ mod test {
+                         msg(|m| m.set_terminal_action(TerminalAction::new())),
+                         Some("terminal_action"),
+                     ),
++                    (
++                        misc_msg(|m| m.set_switch_sides_request(SwitchSidesRequest::new())),
++                        Some("misc.switch_sides_request"),
++                    ),
+                 ],
+             ),
+             (
+@@ -6912,6 +6944,10 @@ mod test {
+                         None,
+                     ),
+                     (msg(|m| m.set_terminal_action(TerminalAction::new())), None),
++                    (
++                        misc_msg(|m| m.set_switch_sides_request(SwitchSidesRequest::new())),
++                        None,
++                    ),
+                 ],
+             ),
+             (
+@@ -6931,6 +6967,10 @@ mod test {
+                         msg(|m| m.set_screenshot_request(ScreenshotRequest::new())),
+                         Some("screenshot_request"),
+                     ),
++                    (
++                        misc_msg(|m| m.set_switch_sides_request(SwitchSidesRequest::new())),
++                        Some("misc.switch_sides_request"),
++                    ),
+                     (misc_msg(|m| m.set_refresh_video(true)), None),
+                     (misc_msg(|m| m.set_refresh_video_display(0)), None),
+                     (
+diff --git a/src/updater.rs b/src/updater.rs
+index 56fdc1d..0f3427c 100644
+--- a/src/updater.rs
++++ b/src/updater.rs
+@@ -117,6 +117,33 @@ fn start_auto_update_check_(rx_msg: Receiver<UpdateMsg>) {
+     }
+ }
+
++#[cfg(feature = "managed-control")]
++fn check_update(manually: bool) -> ResultType<()> {
++    if !(manually || config::Config::get_bool_option(config::keys::OPTION_ALLOW_AUTO_UPDATE)) {
++        return Ok(());
++    }
++    #[cfg(target_os = "windows")]
++    {
++        if !crate::platform::is_msi_installed()? || std::env::consts::ARCH != "x86_64" {
++            bail!("Managed updates require an installed Windows x64 MSI");
++        }
++        do_check_software_update()?;
++        if let Some(update) = crate::managed_control::current_update() {
++            let path = crate::managed_control::update_download_path(&update.download_url)
++                .ok_or_else(|| hbb_common::anyhow::anyhow!("Untrusted managed update"))?;
++            update.download(&path).map_err(|e| hbb_common::anyhow::anyhow!("{e}"))?;
++            if has_no_active_conns() {
++                crate::managed_control::verify_update(&update.download_url)?;
++                crate::platform::update_me_msi(
++                    path.to_str().ok_or_else(|| hbb_common::anyhow::anyhow!("Invalid MSI path"))?, true,
++                )?;
++            }
++        }
++    }
++    Ok(())
++}
++
++#[cfg(not(feature = "managed-control"))]
+ fn check_update(manually: bool) -> ResultType<()> {
+     #[cfg(target_os = "windows")]
+     let update_msi = crate::platform::is_msi_installed()? && !crate::is_custom_client();
+@@ -291,6 +318,12 @@ fn update_new_version(update_msi: bool, version: &str, file_path: &PathBuf) {
+     }
+ }
+
++#[cfg(feature = "managed-control")]
++pub fn get_download_file_from_url(url: &str) -> Option<PathBuf> {
++    crate::managed_control::update_download_path(url)
++}
++
++#[cfg(not(feature = "managed-control"))]
+ pub fn get_download_file_from_url(url: &str) -> Option<PathBuf> {
+     let filename = url.split('/').last()?;
+     Some(std::env::temp_dir().join(filename))

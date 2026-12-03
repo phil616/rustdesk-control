@@ -5,6 +5,8 @@ pub mod auth;
 pub mod device;
 pub mod policy;
 pub mod storage;
+pub mod update;
+pub const VERSION: &str = env!("RUSTDESK_MANAGED_VERSION");
 pub const CONTROL_URL: &str = env!("RUSTDESK_CONTROL_URL");
 pub const SOURCE_URL: &str = env!("RUSTDESK_MANAGED_SOURCE_URL");
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;

@@ -7,6 +7,10 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = Split-Path $PSScriptRoot -Parent
 $client = Join-Path $root 'rustdesk-managed-client'
+$managedVersion = (Get-Content (Join-Path $root 'managed-client/core/VERSION') -Raw).Trim()
+if ($managedVersion -notmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') { throw 'Invalid managed VERSION' }
+$versionParts = $managedVersion.Split('.')
+if ([int]$versionParts[0] -gt 255 -or [int]$versionParts[1] -gt 255 -or [int]$versionParts[2] -gt 65535) { throw 'Managed VERSION exceeds MSI limits' }
 function Run([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Program failed with exit code $LASTEXITCODE" }
@@ -52,6 +56,8 @@ Apply-Patch (Join-Path $client 'libs/hbb_common') (Join-Path $root 'managed-clie
 $module = Join-Path $client 'src/managed_control'
 New-Item -ItemType Directory -Force $module | Out-Null
 Copy-Item "$root/managed-client/core/*.rs", "$root/managed-client/core/Cargo.toml", "$root/managed-client/core/Cargo.lock" $module -Force
+Copy-Item "$root/managed-client/core/VERSION" $module -Force
+Run python @("$root/scripts/test-managed-update.py")
 $env:VCPKG_ROOT = (Resolve-Path $VcpkgRoot).Path
 $env:VCPKG_DEFAULT_HOST_TRIPLET = 'x64-windows-static'
 if (!$env:LIBCLANG_PATH) { $env:LIBCLANG_PATH = Split-Path (Get-Command clang).Source -Parent }
@@ -95,14 +101,14 @@ try {
     Push-Location (Join-Path $msiStage 'res/msi')
     try {
         # Upstream defaults: LocalSystem SERVICE_AUTO_START and STARTUPSHORTCUTS=1.
-        Run python @('preprocess.py','--arp','-d',$bundle)
+        Run python @('preprocess.py','--arp','-d',$bundle,'--version',$managedVersion,'--revision-version','0')
         Run nuget @('restore','msi.sln','-NonInteractive')
         Run msbuild @('msi.sln','-restore','-p:Configuration=Release','-p:Platform=x64','/p:TargetVersion=Windows10')
         $package = Join-Path $msiStage 'res/msi/Package/bin/x64/Release/en-us/Package.msi'
         if (!(Test-Path $package)) { throw 'WiX build did not produce the x64 MSI' }
         $output = Join-Path $root 'dist/windows-x64'
         New-Item -ItemType Directory -Force $output | Out-Null
-        $installer = Join-Path $output 'rustdesk-managed-1.4.9-x86_64.msi'
+        $installer = Join-Path $output 'rustdesk-managed-windows-amd64.msi'
         Copy-Item $package $installer -Force
         Get-FileHash $installer -Algorithm SHA256 | Format-List
         Write-Host "Complete unsigned Windows MSI: $installer"

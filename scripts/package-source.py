@@ -75,6 +75,8 @@ def main():
                 metadata = {'control_commit': git(ROOT, 'rev-parse', 'HEAD').decode().strip(),
                             'control_url': os.getenv('RUSTDESK_CONTROL_URL', ''),
                             'source_url': os.getenv('RUSTDESK_MANAGED_SOURCE_URL', ''),
+                            'managed_version': (ROOT / 'managed-client/core/VERSION').read_text().strip(),
+                            'update_repository': 'phil616/rustdesk-control',
                             'client_base': '6c578292e8ebbbec708b76986ba8c4bc7c509747' if args.client else None}
                 data = json.dumps(metadata, indent=2).encode()
                 info = tarfile.TarInfo('BUILD-SOURCE.json')

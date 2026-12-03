@@ -118,3 +118,36 @@ clean-baseline patch application; upstream MSI preprocessing using fixture build
 metadata, with XML parsing and source/license payload references checked; and
 36 compiled entry-guard cases using stubbed Windows platform calls (not a native
 Windows execution). `git diff --check` also passed.
+
+## 固定受管更新源 — 2026-12-03
+
+更新源已锁定为 `phil616/rustdesk-control`；受管版本与 upstream 协议版本分离。
+本地完成：
+
+- Rust core 12 项测试通过，其中 5 项覆盖更新源、版本排序、草稿/预发布、
+  异常附件和同大小文件篡改。
+- `scripts/test-managed-update.py` 通过：在干净 upstream 文件上应用/反向检查补丁，
+  编译并运行实际更新检查、Windows 自动更新分支及 FFI 选择的替身测试；覆盖
+  Flutter 事件、网络失败清空旧状态、拒绝官方源、MSI 限制及安装前摘要验证。
+- `scripts/test-release.py` 12 项通过；发布前新增仓库、版本和附件大小/digest 校验。
+- 4 项构建环境检查、actionlint、Rust 格式检查、shell 语法检查及
+  `git diff --check` 通过；`prepare-client.sh` 重复执行成功。
+
+完整桌面 `cargo check --locked --lib --features managed-control,flutter,hwcodec`
+在 native 依赖阶段因本机缺少 `gstreamer-1.0.pc` 失败，未完成桌面库整体编译。
+本次未执行 Windows MSI 构建、真实安装升级或 GitHub Release 发布；替身测试
+不等同于 Windows 原生执行。旧 MSI 迁移、连续受管版本升级和真实远控仍待按
+[UPDATES.md](UPDATES.md) 与 [ACCEPTANCE.md](ACCEPTANCE.md) 验收。
+
+## 上游安全补丁与中继兼容 — 2026-12-03
+
+- 客户端补丁在干净 `1.4.9` 文件上应用成功。16 项 Linux 剪贴板单元测试、
+  12 项管理核心测试、12 项发布脚本测试、更新入口检查均通过。
+- Windows 剪贴板 C 代码用 MinGW 编译为 x64 对象文件，Windows IPC 模块用
+  原有锁文件依赖及平台替身交叉类型检查通过；Windows 目标依赖锁可解析。
+- 独立 OSS 服务端补丁在干净 `1.1.16` 文件上应用成功，hbbs/hbbr 通过锁定依赖
+  构建。隔离容器里，原版 `1.1.15`/`1.1.16` 通过旧协议的顺序 TCP 配对与双向
+  转发。修补版通过相邻到达的配对、双向转发和 hbbs 旧版 TCP 请求响应。
+
+桌面全量 `cargo check` 仍被本机缺少 GStreamer 开发库阻断。Windows MSI 构建、
+安装后的本地服务交互及 Windows 客户端到真实中继的完整远控尚待验收。

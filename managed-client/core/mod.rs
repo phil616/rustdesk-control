@@ -13,7 +13,7 @@ impl Host for RustDeskHost {
             os_version: system.os_version().unwrap_or_default(),
             arch: std::env::consts::ARCH.into(),
             rustdesk_version: crate::VERSION.into(),
-            managed_client_version: "1.0.0".into(),
+            managed_client_version: managed_control_core::VERSION.into(),
         }
     }
     fn apply_servers(&self, p: &RustDesk) -> Result<()> {
@@ -117,7 +117,54 @@ pub fn notice() -> String {
     } else {
         "Offline"
     };
-    format!("Managed by rustdesk-control · Modified version\nControl status: {status}")
+    format!(
+        "Managed by rustdesk-control · Modified version {}\nControl status: {status}",
+        managed_control_core::VERSION
+    )
+}
+
+static MANAGED_UPDATE: std::sync::Mutex<Option<managed_control_core::update::Update>> =
+    std::sync::Mutex::new(None);
+
+pub fn check_update() -> hbb_common::ResultType<()> {
+    let mut selected = MANAGED_UPDATE.lock().unwrap();
+    *selected = None;
+    crate::common::SOFTWARE_UPDATE_URL.lock().unwrap().clear();
+    let update =
+        managed_control_core::update::check().map_err(|e| hbb_common::anyhow::anyhow!("{e}"))?;
+    if let Some(ref update) = update {
+        *crate::common::SOFTWARE_UPDATE_URL.lock().unwrap() = update.release_url.clone();
+    }
+    *selected = update;
+    Ok(())
+}
+
+pub fn current_update() -> Option<managed_control_core::update::Update> {
+    MANAGED_UPDATE.lock().unwrap().clone()
+}
+
+pub fn update_download_path(url: &str) -> Option<std::path::PathBuf> {
+    let update = current_update()?;
+    if url != update.download_url {
+        return None;
+    }
+    // Keep versions separate, and do not reuse upstream's generic temporary MSI.
+    let directory = std::env::temp_dir()
+        .join("rustdesk-control-updates")
+        .join(&update.tag);
+    std::fs::create_dir_all(&directory).ok()?;
+    Some(directory.join(managed_control_core::update::MSI_NAME))
+}
+
+pub fn verify_update(url: &str) -> hbb_common::ResultType<()> {
+    let update = current_update()
+        .ok_or_else(|| hbb_common::anyhow::anyhow!("No managed update selected"))?;
+    let path = update_download_path(url)
+        .ok_or_else(|| hbb_common::anyhow::anyhow!("Untrusted update URL"))?;
+    update.verify_file(&path).map_err(|e| {
+        let _ = std::fs::remove_file(&path);
+        hbb_common::anyhow::anyhow!("{e}")
+    })
 }
 
 // Copy only management-owned values during ongoing root -> user synchronization.

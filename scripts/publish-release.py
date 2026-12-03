@@ -4,10 +4,13 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 
 ASSETS = ('rustdesk-control-linux-amd64', 'rustdesk-managed-windows-amd64.msi')
+VERSION = (Path(__file__).resolve().parents[1] / 'managed-client/core/VERSION').read_text().strip()
+REPOSITORY = 'phil616/rustdesk-control'
 
 
 def gh(*args):
@@ -20,6 +23,10 @@ def main():
         raise SystemExit('Release directory must contain exactly the two supported binaries')
     tag, commit = os.environ['RELEASE_TAG'], os.environ['RELEASE_COMMIT']
     repository = os.environ['GH_REPO']
+    if repository != REPOSITORY:
+        raise SystemExit(f'Managed updates are pinned to {REPOSITORY}')
+    if not re.fullmatch(r'v' + re.escape(VERSION) + r'(?:-[0-9A-Za-z.-]+)?', tag):
+        raise SystemExit('Release tag must match managed-client/core/VERSION')
     # List first: unlike treating every `gh release view` failure as 404, network
     # or authentication failures cannot accidentally start a new release here.
     releases = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repository}/releases?per_page=100'))
@@ -32,6 +39,10 @@ def main():
     notes = f'''Two supported targets only:
 - `rustdesk-control-linux-amd64`: Go control plane with embedded Web UI.
 - `rustdesk-managed-windows-amd64.msi`: Windows x64 modified RustDesk MSI installer (upstream 1.4.9).
+
+Managed client version: {VERSION}. Updates are distributed only by `{REPOSITORY}`.
+Stable releases in this repository are the publisher-selected security patch channel.
+Upstream RustDesk feature releases do not trigger managed updates.
 
 The Windows MSI is unsigned; installation is required and retains UAC prompts.
 The service starts automatically at boot; the tray starts at sign-in.
@@ -63,9 +74,14 @@ SHA-256:
         else:
             gh('release', 'edit', tag, '--notes-file', str(body))
         gh('release', 'upload', tag, *(str(directory / name) for name in ASSETS), '--clobber')
-        actual = json.loads(gh('release', 'view', tag, '--json', 'assets'))['assets']
+        actual = json.loads(gh('api', f'repos/{repository}/releases/tags/{tag}'))['assets']
         if sorted(a['name'] for a in actual) != sorted(ASSETS):
             raise SystemExit('Asset validation failed; release remains a draft')
+        for asset in actual:
+            payload = (directory / asset['name']).read_bytes()
+            expected = 'sha256:' + hashlib.sha256(payload).hexdigest()
+            if asset.get('digest') != expected or asset.get('size') != len(payload):
+                raise SystemExit('Asset digest/size validation failed; release remains a draft')
         gh('release', 'edit', tag, '--draft=false')
 
 

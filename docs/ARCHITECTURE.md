@@ -14,6 +14,10 @@ Windows Managed RustDesk ── HTTPS + Ed25519 ── Linux amd64 Go 控制面
 修改集中在 `managed-client/core` 和两个 upstream patch。`rustdesk-managed-client/`
 为构建时展开的独立 checkout，不直接提交本仓库。
 
+受管版使用 `managed-client/core/VERSION` 比较更新与生成 MSI 版本；远控协议继续
+使用 upstream 版本。更新源在代码中固定为 `phil616/rustdesk-control` 的 GitHub Release，
+不使用官方版本服务或官方安装包，检查失败也不回退。详见 [更新策略](UPDATES.md)。
+
 Windows agent 在现有 LocalSystem RustDesk server 生命周期启动，不增加系统服务。
 GUI/tray/connection manager 不单独启动 agent。UUID/Ed25519 身份与 RustDesk ID 独立，
 私钥放在服务账户配置目录。必须正常安装服务，便携界面本身不会注册。

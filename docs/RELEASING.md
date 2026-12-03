@@ -1,7 +1,8 @@
 # Tag 自动发布
 
 `.github/workflows/release.yml` 监听 GitHub 上的 `v*` tag push，要求格式如
-`v1.0.0` 或 `v1.0.0-rc.1`。仅创建本地 tag 不会触发；当前其他 Git 托管平台
+`v1.4.10` 或 `v1.4.10-rc.1`。数字部分必须等于 `managed-client/core/VERSION`。
+仅创建本地 tag 不会触发；当前其他 Git 托管平台
 上的 remote 也不会运行 GitHub Actions，需把包含工作流的提交和 tag 推到 GitHub。
 
 ## 一次性配置
@@ -21,11 +22,13 @@
 
 ## 发布
 
-确认当前提交包含所有需要发布的改动，再执行，例如 GitHub remote 名为 `github`：
+先审查需要回移的安全补丁，递增 `managed-client/core/VERSION`，再确认当前提交
+包含所有需要发布的改动。正式 Release 都会成为受管客户端的更新候选；不要把未经
+筛选的上游功能版发到正式通道。详见 [UPDATES.md](UPDATES.md)。例如本次版本：
 
 ```sh
-git tag -a v1.0.0 -m 'Release v1.0.0'
-git push github v1.0.0
+git tag -a v1.4.10 -m 'Security release v1.4.10'
+git push github v1.4.10
 ```
 
 不要覆盖/移动已发布 tag。无须手动创建 Release。只在两个构建及 Windows MSI 安装冒烟检查都成功后，发布 job
@@ -52,7 +55,9 @@ Windows MSI 的安装目录包含 `corresponding-source.tar.gz`，保存实际�
 
 构建失败不会发布只有一个附件的 Release。上传中断后保留 draft，可重跑失败 job；
 已有正式 Release 不会被覆盖，有意更新必须使用新 tag。异常的 draft 附件需人工检查，
-脚本不会静默删除它们。Actions 内部中转 artifact 保留 7 天，不是永久源码下载地址。
+脚本不会静默删除它们。发布前还会检查 GitHub 返回的附件大小和 SHA-256 digest
+与本地文件一致；缺失或不一致时保留草稿，修复后重试。Actions 内部中转 artifact
+保留 7 天，不是永久源码下载地址。
 
 Windows 完整流水线尚未在本会话访问 GitHub runner 执行；本地可完成语法和结构检查，
 首次 tag 仍可能暴露 upstream 原生库/Flutter 工具链兼容问题。编译成功也不替代

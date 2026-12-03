@@ -71,7 +71,7 @@ is needed for Git, Cargo, Pub, vcpkg and pip downloads.
 Successful output:
 
 ```text
-dist/windows-x64/rustdesk-managed-1.4.9-x86_64.msi
+dist/windows-x64/rustdesk-managed-windows-amd64.msi
 ```
 
 The MSI contains the Flutter bundle, license notices and expanded modified source
@@ -79,8 +79,15 @@ archive. See [LICENSING.md](LICENSING.md). Double-click the MSI and complete Win
 Installer, accepting the normal UAC prompt, or deploy with:
 
 ```powershell
-msiexec /i "dist\windows-x64\rustdesk-managed-1.4.9-x86_64.msi" /qn /norestart
+msiexec /i "dist\windows-x64\rustdesk-managed-windows-amd64.msi" /qn /norestart
 ```
+
+The managed version comes from `managed-client/core/VERSION` (initially `1.4.10`),
+independently of the pinned RustDesk `1.4.9` protocol baseline. MSI uses that
+version with revision `0`; the tag must match it. This starts above the previous
+`1.4.9` MSI version so Windows Installer permits migration. Startup checks,
+changelog links, manual updates and automatic MSI updates use only
+`phil616/rustdesk-control`. See [UPDATES.md](UPDATES.md).
 
 The upstream MSI installs the RustDesk LocalSystem service with automatic startup,
 starts it immediately, and defaults `STARTUPSHORTCUTS=1` to start the tray at sign-in.

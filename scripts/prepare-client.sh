@@ -25,6 +25,6 @@ apply_once() {
 apply_once "$client" "$root/managed-client/patches/rustdesk.patch"
 apply_once "$client/libs/hbb_common" "$root/managed-client/patches/hbb_common.patch"
 mkdir -p "$client/src/managed_control"
-cp "$root"/managed-client/core/* "$client/src/managed_control/"
+cp "$root"/managed-client/core/*.rs "$root"/managed-client/core/Cargo.{toml,lock} "$root/managed-client/core/VERSION" "$client/src/managed_control/"
 cp "$root/managed-client/NOTICE" "$client/NOTICE"
 echo "Prepared modified RustDesk 1.4.9 at $client"

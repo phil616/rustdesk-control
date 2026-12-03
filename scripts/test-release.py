@@ -2,6 +2,7 @@
 """Offline regression checks for release publication and source packaging."""
 import importlib.util
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -23,6 +24,12 @@ def load(name):
 
 publish = load('publish-release')
 source = load('package-source')
+TAG = 'v' + publish.VERSION
+
+
+def uploaded_assets():
+    return json.dumps({'assets': [{'name': name, 'size': len(b'test-binary'),
+        'digest': 'sha256:' + hashlib.sha256(b'test-binary').hexdigest()} for name in publish.ASSETS]})
 
 
 class ReleaseTests(unittest.TestCase):
@@ -33,7 +40,7 @@ class ReleaseTests(unittest.TestCase):
         Path('dist/release').mkdir(parents=True)
         for name in publish.ASSETS:
             Path('dist/release', name).write_bytes(b'test-binary')
-        self.env = patch.dict(os.environ, RELEASE_TAG='v1.0.0', RELEASE_COMMIT='abc123', GH_REPO='test/project')
+        self.env = patch.dict(os.environ, RELEASE_TAG=TAG, RELEASE_COMMIT='abc123', GH_REPO=publish.REPOSITORY)
         self.env.start()
 
     def tearDown(self):
@@ -42,11 +49,11 @@ class ReleaseTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_publishes_only_after_both_assets_verified(self):
-        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps({'assets': [{'name': n} for n in publish.ASSETS]}), '']) as gh:
+        with patch.object(publish, 'gh', side_effect=['[[]]', '', '', uploaded_assets(), '']) as gh:
             publish.main()
         calls = [c.args for c in gh.call_args_list]
         self.assertIn('--draft', calls[1])
-        self.assertEqual(calls[-1], ('release', 'edit', 'v1.0.0', '--draft=false'))
+        self.assertEqual(calls[-1], ('release', 'edit', TAG, '--draft=false'))
         self.assertEqual(calls[2][3:-1], tuple('dist/release/' + n for n in publish.ASSETS))
 
     def test_refuses_extra_or_missing_files_before_network(self):
@@ -67,14 +74,14 @@ class ReleaseTests(unittest.TestCase):
         gh.assert_not_called()
 
     def test_rejects_old_exe_in_existing_draft(self):
-        existing = [[{'tag_name': 'v1.0.0', 'draft': True,
+        existing = [[{'tag_name': TAG, 'draft': True,
                       'assets': [{'name': 'rustdesk-managed-windows-amd64.exe'}]}]]
         with patch.object(publish, 'gh', return_value=json.dumps(existing)) as gh, self.assertRaises(SystemExit):
             publish.main()
         self.assertEqual(gh.call_count, 1)
 
     def test_never_overwrites_published_release(self):
-        with patch.object(publish, 'gh', return_value='[[{"tag_name":"v1.0.0","draft":false}]]') as gh, self.assertRaises(SystemExit):
+        with patch.object(publish, 'gh', return_value=json.dumps([[{'tag_name': TAG, 'draft': False}]])) as gh, self.assertRaises(SystemExit):
             publish.main()
         self.assertEqual(gh.call_count, 1)
 
@@ -89,16 +96,30 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(any('--draft=false' in c.args for c in gh.call_args_list))
 
     def test_existing_draft_can_resume(self):
-        existing = [[{'tag_name': 'v1.0.0', 'draft': True, 'assets': [{'name': publish.ASSETS[0]}]}]]
-        with patch.object(publish, 'gh', side_effect=[json.dumps(existing), '', '', json.dumps({'assets': [{'name': n} for n in publish.ASSETS]}), '']) as gh:
+        existing = [[{'tag_name': TAG, 'draft': True, 'assets': [{'name': publish.ASSETS[0]}]}]]
+        with patch.object(publish, 'gh', side_effect=[json.dumps(existing), '', '', uploaded_assets(), '']) as gh:
             publish.main()
         self.assertEqual(gh.call_args_list[1].args[:2], ('release', 'edit'))
 
     def test_unknown_draft_assets_are_preserved(self):
-        existing = [[{'tag_name': 'v1.0.0', 'draft': True, 'assets': [{'name': 'other.zip'}]}]]
+        existing = [[{'tag_name': TAG, 'draft': True, 'assets': [{'name': 'other.zip'}]}]]
         with patch.object(publish, 'gh', return_value=json.dumps(existing)) as gh, self.assertRaises(SystemExit):
             publish.main()
         self.assertEqual(gh.call_count, 1)
+
+    def test_rejects_other_repositories_and_version_mismatch(self):
+        for changes in [{'GH_REPO': 'rustdesk/rustdesk'}, {'RELEASE_TAG': 'v0.0.1'}]:
+            with patch.dict(os.environ, changes), patch.object(publish, 'gh') as gh, self.assertRaises(SystemExit):
+                publish.main()
+            gh.assert_not_called()
+
+    def test_missing_or_wrong_digest_keeps_draft(self):
+        for digest in [None, 'sha256:' + '0' * 64]:
+            response = json.loads(uploaded_assets())
+            response['assets'][0]['digest'] = digest
+            with patch.object(publish, 'gh', side_effect=['[[]]', '', '', json.dumps(response)]) as gh, self.assertRaises(SystemExit):
+                publish.main()
+            self.assertFalse(any('--draft=false' in c.args for c in gh.call_args_list))
 
 
 class SourceTests(unittest.TestCase):

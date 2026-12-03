@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Installer = "$PSScriptRoot/../dist/windows-x64/rustdesk-managed-1.4.9-x86_64.msi",
+    [string]$Installer = "$PSScriptRoot/../dist/windows-x64/rustdesk-managed-windows-amd64.msi",
     [string]$Bundle = "$PSScriptRoot/../rustdesk-managed-client/flutter/build/windows/x64/runner/Release"
 )
 $ErrorActionPreference = 'Stop'
@@ -52,6 +52,9 @@ try {
     $service.WaitForStatus('Running', [TimeSpan]::FromSeconds(30))
     if ($service.StartType -ne 'Automatic') { throw 'RustDesk must start automatically at boot' }
     $location = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\RustDesk').InstallLocation
+    $expectedVersion = (Get-Content "$PSScriptRoot/../managed-client/core/VERSION" -Raw).Trim() + '.0'
+    $installedVersion = (Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\RustDesk').DisplayVersion
+    if ($installedVersion -ne $expectedVersion) { throw "Expected managed MSI version $expectedVersion, got $installedVersion" }
     foreach ($file in @('rustdesk.exe', 'librustdesk.dll', 'corresponding-source.tar.gz', 'SOURCE-CODE.md', 'LICENSE', 'THIRD-PARTY-NOTICES.txt')) {
         if (!(Test-Path (Join-Path $location $file))) { throw "Missing installed payload: $file" }
     }
