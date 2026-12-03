@@ -24,11 +24,13 @@
 
 先审查需要回移的安全补丁，递增 `managed-client/core/VERSION`，再确认当前提交
 包含所有需要发布的改动。正式 Release 都会成为受管客户端的更新候选；不要把未经
-筛选的上游功能版发到正式通道。详见 [UPDATES.md](UPDATES.md)。例如本次版本：
+筛选的上游功能版发到正式通道。详见 [UPDATES.md](UPDATES.md)。从版本文件读取
+正式 tag，避免手动输入与受管客户端版本不一致的数字：
 
 ```sh
-git tag -a v1.4.10 -m 'Security release v1.4.10'
-git push github v1.4.10
+version=$(cat managed-client/core/VERSION)
+git tag -a "v$version" -m "Release v$version"
+git push github "refs/tags/v$version"
 ```
 
 不要覆盖/移动已发布 tag。无须手动创建 Release。只在两个构建及 Windows MSI 安装冒烟检查都成功后，发布 job

@@ -19,7 +19,9 @@ function Apply-Patch([string]$Directory, [string]$Patch) {
     & git -C $Directory apply --check $Patch 2>$null
     if ($LASTEXITCODE -eq 0) { Run git @('-C', $Directory, 'apply', $Patch); return }
     & git -C $Directory apply --reverse --check $Patch 2>$null
-    if ($LASTEXITCODE -ne 0) { throw "Patch conflicts with local changes: $Patch" }
+    if ($LASTEXITCODE -eq 0) { return }
+    Run git @('-C', $Directory, 'apply', '--check', $Patch)
+    throw "Patch could not be applied: $Patch"
 }
 if ($env:OS -ne 'Windows_NT') { throw 'Run this script on Windows x64 in a Visual Studio Developer PowerShell.' }
 if (!$env:RUSTDESK_CONTROL_URL) { $env:RUSTDESK_CONTROL_URL = 'https://rustdesk-control.altasci.com' }
